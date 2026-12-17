@@ -1,6 +1,8 @@
 # Pegasus Astro Unity for Home Assistant
 Reads and controls the Pocket Powerbox Advance through the REST API of Pegasus Unity 3 on the imaging computer.
 
+An independent community project: not made, endorsed or supported by Pegasus Astro.
+
 **Readings:** input voltage, current, power, temperature, humidity, dew point, current of the 12 V outputs and of each dew heater, overload warnings, time of the last power-up.
 
 **Controls:** 12 V outputs (all four together, the box cannot do them one by one), adjustable output and its voltage, USB ports, both dew heaters, automatic dew control and its strength. Off until enabled: power-up states, the light, restart.
