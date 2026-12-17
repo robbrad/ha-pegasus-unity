@@ -1,0 +1,141 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pegasus Unity",
+        "description": "The Unity server must be running. Switch on \"keep server alive\" in Unity, so that it does not stop when its window is closed.",
+        "data": {
+          "host": "Address of the imaging computer",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "The computer on which Pegasus Unity runs, for example 192.168.1.20.",
+          "port": "Unity uses 32000."
+        }
+      },
+      "reconfigure": {
+        "title": "Pegasus Unity",
+        "data": {
+          "host": "Address of the imaging computer",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "The computer on which Pegasus Unity runs, for example 192.168.1.20.",
+          "port": "Unity uses 32000."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No answer. Is the computer on, is Unity running, and does its firewall let this port through?",
+      "not_unity": "Something answered, but not like a Unity server.",
+      "no_boxes": "Unity runs, but has no Pocket Powerbox Advance connected."
+    },
+    "abort": {
+      "already_configured": "This server is already set up.",
+      "reconfigure_successful": "The address was changed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Protection",
+        "description": "While any of these is on, or cannot be read, the 12 V outputs, the adjustable output and the USB ports cannot be switched off, and the voltage change and restart are blocked.",
+        "data": {
+          "guard_entities": "Protect while on"
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "hub": {
+        "name": "12 V outputs"
+      },
+      "adjustable": {
+        "name": "Adjustable output"
+      },
+      "usb": {
+        "name": "USB ports"
+      },
+      "auto_dew": {
+        "name": "Automatic dew control"
+      },
+      "hub_boot": {
+        "name": "12 V outputs at power-up"
+      },
+      "adjustable_boot": {
+        "name": "Adjustable output at power-up"
+      },
+      "dew_boot": {
+        "name": "Dew heaters at power-up"
+      },
+      "led": {
+        "name": "Light"
+      }
+    },
+    "sensor": {
+      "voltage": {
+        "name": "Input voltage"
+      },
+      "current": {
+        "name": "Current"
+      },
+      "hub_current": {
+        "name": "12 V outputs current"
+      },
+      "power": {
+        "name": "Power"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "humidity": {
+        "name": "Humidity"
+      },
+      "dew_point": {
+        "name": "Dew point"
+      },
+      "dew_1_current": {
+        "name": "Dew heater A current"
+      },
+      "dew_2_current": {
+        "name": "Dew heater B current"
+      },
+      "powered_since": {
+        "name": "Powered since"
+      }
+    },
+    "binary_sensor": {
+      "overload": {
+        "name": "Overload"
+      },
+      "dew_1_overload": {
+        "name": "Dew heater A overload"
+      },
+      "dew_2_overload": {
+        "name": "Dew heater B overload"
+      }
+    },
+    "number": {
+      "dew_1_level": {
+        "name": "Dew heater A"
+      },
+      "dew_2_level": {
+        "name": "Dew heater B"
+      },
+      "aggressiveness": {
+        "name": "Automatic dew control strength"
+      }
+    },
+    "select": {
+      "adjustable_voltage": {
+        "name": "Adjustable output voltage"
+      }
+    },
+    "button": {
+      "reboot": {
+        "name": "Restart"
+      }
+    }
+  }
+}

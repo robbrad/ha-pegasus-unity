@@ -1,0 +1,45 @@
+{
+  "entity": {
+    "switch": {
+      "usb": {
+        "default": "mdi:usb-port"
+      },
+      "auto_dew": {
+        "default": "mdi:water-thermometer"
+      },
+      "hub_boot": {
+        "default": "mdi:power-plug"
+      },
+      "adjustable_boot": {
+        "default": "mdi:power-plug"
+      },
+      "dew_boot": {
+        "default": "mdi:heating-coil"
+      },
+      "led": {
+        "default": "mdi:led-on"
+      }
+    },
+    "number": {
+      "dew_1_level": {
+        "default": "mdi:heating-coil"
+      },
+      "dew_2_level": {
+        "default": "mdi:heating-coil"
+      },
+      "aggressiveness": {
+        "default": "mdi:tune"
+      }
+    },
+    "select": {
+      "adjustable_voltage": {
+        "default": "mdi:sine-wave"
+      }
+    },
+    "sensor": {
+      "dew_point": {
+        "default": "mdi:thermometer-water"
+      }
+    }
+  }
+}
