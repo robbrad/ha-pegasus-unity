@@ -1,4 +1,4 @@
-"""Pegasus Astro Pocket Powerbox Advance, through the Unity server on the imaging computer."""
+"""Pegasus Astro devices, through the Unity server on the imaging computer."""
 
 from __future__ import annotations
 
@@ -36,8 +36,6 @@ async def async_unload_entry(hass: HomeAssistant, entry: UnityConfigEntry) -> bo
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
 
 
-async def async_remove_config_entry_device(
-    hass: HomeAssistant, entry: UnityConfigEntry, device: DeviceEntry
-) -> bool:
-    """Let the user delete a box that Unity no longer knows."""
+async def async_remove_config_entry_device(hass: HomeAssistant, entry: UnityConfigEntry, device: DeviceEntry) -> bool:
+    """Let the user delete a device that Unity no longer knows."""
     return not any((DOMAIN, serial) in device.identifiers for serial in entry.runtime_data.data or {})

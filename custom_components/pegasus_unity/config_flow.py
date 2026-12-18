@@ -14,6 +14,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import UnityClient, UnityConnectionError, UnityError
 from .const import CONF_GUARD_ENTITIES, DEFAULT_PORT, DOMAIN
+from .devices import BY_DRIVER
 
 PORT = vol.All(
     selector.NumberSelector(selector.NumberSelectorConfig(min=1, max=65535, mode=selector.NumberSelectorMode.BOX)),
@@ -69,12 +70,12 @@ class UnityConfigFlow(ConfigFlow, domain=DOMAIN):
     async def _check(self, data: Mapping[str, Any]) -> dict[str, str]:
         client = UnityClient(async_get_clientsession(self.hass), data[CONF_HOST], data[CONF_PORT])
         try:
-            boxes = await client.get_boxes()
+            devices = await client.get_devices(BY_DRIVER)
         except UnityConnectionError:
             return {"base": "cannot_connect"}
         except UnityError:
             return {"base": "not_unity"}
-        return {} if boxes else {"base": "no_boxes"}
+        return {} if devices else {"base": "no_devices"}
 
 
 class UnityOptionsFlow(OptionsFlowWithReload):

@@ -1,0 +1,6 @@
+{
+ "PPBAdvance": {
+  "Power/Variable": {"root": {"PowerVariablePortState": "{\"Voltage\":12,\"MessageType\":\"PowerVariablePortState\"}", "PowerVariablePortSwitchState": "{\"Switch\":{\"State\":\"ON\"}}"}},
+  "Dew/Hub/Bootstrap": {"state": {"state": "OFF"}}
+ }
+}

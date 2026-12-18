@@ -18,27 +18,154 @@
       },
       "led": {
         "default": "mdi:led-on"
+      },
+      "usb_port": {
+        "default": "mdi:usb-port"
+      },
+      "usb_port_boot": {
+        "default": "mdi:usb-port"
+      },
+      "power_port_boot": {
+        "default": "mdi:power-plug"
+      },
+      "buck_boot": {
+        "default": "mdi:power-plug"
+      },
+      "boost_boot": {
+        "default": "mdi:power-plug"
+      },
+      "relay": {
+        "default": "mdi:electric-switch"
+      },
+      "relay_boot": {
+        "default": "mdi:power-plug"
+      },
+      "dew_auto": {
+        "default": "mdi:water-thermometer"
+      },
+      "auto_heat": {
+        "default": "mdi:water-thermometer"
+      },
+      "panel": {
+        "default": "mdi:lightbulb-on"
+      },
+      "dslr": {
+        "default": "mdi:camera"
       }
     },
     "number": {
-      "dew_1_level": {
-        "default": "mdi:heating-coil"
-      },
-      "dew_2_level": {
-        "default": "mdi:heating-coil"
-      },
       "aggressiveness": {
         "default": "mdi:tune"
+      },
+      "dew_level": {
+        "default": "mdi:heating-coil"
+      },
+      "dew_aggressiveness": {
+        "default": "mdi:tune"
+      },
+      "dew_power": {
+        "default": "mdi:heating-coil"
+      },
+      "brightness": {
+        "default": "mdi:brightness-6"
+      },
+      "buck_voltage": {
+        "default": "mdi:sine-wave"
+      },
+      "boost_voltage": {
+        "default": "mdi:sine-wave"
+      },
+      "power_port_level": {
+        "default": "mdi:knob"
       }
     },
     "select": {
       "adjustable_voltage": {
         "default": "mdi:sine-wave"
+      },
+      "dew_mode": {
+        "default": "mdi:water-thermometer"
       }
     },
     "sensor": {
       "dew_point": {
         "default": "mdi:thermometer-water"
+      },
+      "position": {
+        "default": "mdi:ray-vertex"
+      },
+      "motor_position": {
+        "default": "mdi:ray-vertex"
+      },
+      "angle": {
+        "default": "mdi:rotate-right"
+      },
+      "filter": {
+        "default": "mdi:circle-slice-8"
+      },
+      "right_ascension": {
+        "default": "mdi:compass-outline"
+      },
+      "declination": {
+        "default": "mdi:compass-outline"
+      },
+      "altitude": {
+        "default": "mdi:angle-acute"
+      },
+      "azimuth": {
+        "default": "mdi:compass"
+      },
+      "sidereal_time": {
+        "default": "mdi:clock-star-four-points-outline"
+      },
+      "mount_mode": {
+        "default": "mdi:telescope"
+      },
+      "pitch": {
+        "default": "mdi:axis-y-rotate-clockwise"
+      },
+      "roll": {
+        "default": "mdi:axis-x-rotate-clockwise"
+      },
+      "sky_quality": {
+        "default": "mdi:weather-night"
+      },
+      "limiting_magnitude": {
+        "default": "mdi:star-four-points-outline"
+      },
+      "cloud_cover": {
+        "default": "mdi:weather-cloudy"
+      },
+      "satellites": {
+        "default": "mdi:satellite-variant"
+      },
+      "cover": {
+        "default": "mdi:window-shutter"
+      },
+      "cover_angle": {
+        "default": "mdi:angle-obtuse"
+      },
+      "sky_temperature": {
+        "default": "mdi:thermometer-low"
+      },
+      "sky_temperature_difference": {
+        "default": "mdi:thermometer-minus"
+      }
+    },
+    "button": {
+      "halt": {
+        "default": "mdi:stop-circle"
+      }
+    },
+    "binary_sensor": {
+      "moving": {
+        "default": "mdi:motion"
+      },
+      "motor_moving": {
+        "default": "mdi:motion"
+      },
+      "derotation": {
+        "default": "mdi:rotate-3d-variant"
       }
     }
   }
