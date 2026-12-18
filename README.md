@@ -69,8 +69,10 @@ flowchart LR
 Unity documents its API itself: `http://<imaging computer>:32000/docs/index.html` (*Configuration → Api Docs* in Unity).
 
 ## Tests
-Both run in Docker and never touch a real Unity server.
-- `tests/contract/run.sh` checks every spec against Unity's API document: every path it reads, every field it uses, and every command its controls can send, with the documented method. `tests/contract/unity_api.json` is built from the document with `tests/contract/extract.py`; `real_answers.json` holds answers where a real device differs from its documentation.
-- `tests/ha_check/run.sh` runs a throw-away Home Assistant against a fake Unity server with every device: set-up, readings, every Pocket Powerbox Advance control, protection, confirmation, server restarts.
+All run in Docker, in the Home Assistant image, and never send a command to a real Unity server. GitHub runs the first three, plus ruff and hassfest, on every pull request, against Home Assistant 2026.12.2 and the current release.
+- `tests/unit/run.sh`: the small pieces every spec relies on, in seconds.
+- `tests/contract/run.sh`: every spec against Unity's API document: every path it reads, every field it uses, and every command its controls can send, with the documented method. `tests/contract/unity_api.json` is built from the document with `tests/contract/extract.py`; `real_answers.json` holds answers where a real device differs from its documentation.
+- `tests/ha_check/run.sh`: a throw-away Home Assistant against a fake Unity server with every device: set-up, readings, every Pocket Powerbox Advance control, protection, confirmation, server restarts.
+- `tests/live/run.sh <host>`: before a release, reads every value from a real Unity server. It only lists devices and reads; it sends no commands.
 
 `docs/screenshots/make.sh` makes the pictures in this README from the same fake server.
