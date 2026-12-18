@@ -37,7 +37,7 @@ BY_NAME: dict[str, object] = {
     "decimalHours": 5.5,
     "decimalDegree": 45.25,
 }
-LIST_LENGTH = 2
+LIST_LENGTH = 5  # enough for the ports that only exist from 3 up, such as power-port levels
 
 
 def sample(schema: dict, schemas: dict, name: str = "", index: int = 0, depth: int = 0) -> object:

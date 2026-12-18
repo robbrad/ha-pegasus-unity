@@ -263,6 +263,9 @@
       },
       "dew_power": {
         "name": "Dew heater"
+      },
+      "power_port_level": {
+        "name": "Power port {port} level"
       }
     },
     "select": {

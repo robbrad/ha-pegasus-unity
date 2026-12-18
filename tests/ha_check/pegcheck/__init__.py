@@ -281,7 +281,8 @@ async def run(hass):
 
     def pwm_follows(o, method, path):
         port, state = path.split("/")[1:3]
-        next(h for h in o.answers["Report"]["pwmHubStatus"]["hub"] if h["portNumber"] == int(port))["level"] = 0 if state == "Off" else 100
+        level = {"Off": 0, "On": 100}.get(state) if state in ("Off", "On") else int(state)
+        next(h for h in o.answers["Report"]["pwmHubStatus"]["hub"] if h["portNumber"] == int(port))["level"] = level
 
     upb.on_command = pwm_follows
     hass.states.async_set("input_boolean.imaging", "on")
@@ -291,6 +292,14 @@ async def run(hass):
     hass.states.async_set("input_boolean.imaging", "off")
     e = await act("switch", "turn_off", upb, "port_2")
     check("UPBv3: port off, confirmed", e is None and val(upb, "port_2") == "off" and fake.commands == [("Fake UPBv3", "PUT", "PWM/2/Off")], (e, val(upb, "port_2"), fake.commands))
+    fake.commands.clear()
+    e = await act("number", "set_value", upb, "port_3_level", value=30)
+    check("UPBv3: port level set, confirmed", e is None and val(upb, "port_3_level") == "30" and fake.commands == [("Fake UPBv3", "PUT", "PWM/3/30")], (e, val(upb, "port_3_level"), fake.commands))
+    hass.states.async_set("input_boolean.imaging", "on")
+    fake.commands.clear()
+    e = await act("number", "set_value", upb, "port_3_level", value=0)
+    check("UPBv3: port level 0 refused while guarded", "not allowed" in str(e) and not fake.commands, (e, fake.commands))
+    hass.states.async_set("input_boolean.imaging", "off")
     fake.commands.clear()
     e = await act("number", "set_value", upb, "buck_voltage", value=5)
     check("UPBv3: buck voltage refused while the output is on", "off before" in str(e) and not fake.commands, (e, fake.commands))

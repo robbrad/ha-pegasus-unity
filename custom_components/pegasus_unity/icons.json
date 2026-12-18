@@ -74,6 +74,9 @@
       },
       "boost_voltage": {
         "default": "mdi:sine-wave"
+      },
+      "power_port_level": {
+        "default": "mdi:knob"
       }
     },
     "select": {
