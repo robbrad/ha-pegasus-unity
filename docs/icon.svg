@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="sky" cx="40%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#2b3f8f"/>
+      <stop offset="1" stop-color="#0b1233"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="124" fill="url(#sky)"/>
+  <g fill="#e8ecff">
+    <circle cx="62" cy="64" r="3.5"/><circle cx="96" cy="40" r="2.5"/><circle cx="196" cy="58" r="3"/>
+    <circle cx="170" cy="96" r="2"/><circle cx="44" cy="118" r="2.5"/><circle cx="214" cy="120" r="2"/>
+    <path d="M150 34 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+  </g>
+  <!-- telescope tube, pointing up and to the right -->
+  <g transform="rotate(-32 120 140)">
+    <rect x="58" y="118" width="128" height="34" rx="6" fill="#f4f6ff"/>
+    <rect x="178" y="112" width="22" height="46" rx="5" fill="#cfd6f5"/>
+    <rect x="40" y="125" width="22" height="20" rx="4" fill="#cfd6f5"/>
+    <rect x="96" y="112" width="14" height="46" rx="3" fill="#9aa6d8"/>
+  </g>
+  <!-- tripod -->
+  <g stroke="#cfd6f5" stroke-width="9" stroke-linecap="round">
+    <line x1="118" y1="160" x2="84" y2="226"/>
+    <line x1="118" y1="160" x2="152" y2="226"/>
+    <line x1="118" y1="160" x2="118" y2="230"/>
+  </g>
+  <!-- power bolt -->
+  <path d="M196 150 l-22 40 h18 l-10 34 30 -46 h-19 l12 -28z" fill="#ffc83d" stroke="#0b1233" stroke-width="4" stroke-linejoin="round"/>
+</svg>
