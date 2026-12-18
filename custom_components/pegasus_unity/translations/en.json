@@ -88,7 +88,7 @@
         "name": "Buck output at power-up"
       },
       "dew_auto": {
-        "name": "Dew heater {port} automatic control"
+        "name": "Dew heater {port} auto"
       },
       "dslr": {
         "name": "Camera output"

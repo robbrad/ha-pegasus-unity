@@ -1,0 +1,1 @@
+{"domain": "pegdemo", "name": "Pegasus demo", "version": "1", "documentation": "", "codeowners": [], "requirements": [], "dependencies": ["http"], "iot_class": "calculated"}

@@ -1,0 +1,61 @@
+# A sample dashboard card for one Pocket Powerbox Advance named "GT81". Uses built-in cards only.
+# Tap a tile to switch it; outputs refuse to switch off while a guard entity is on.
+# Paste it into a dashboard (Edit → Add card → Manual) and replace "gt81" with your box's name.
+type: vertical-stack
+cards:
+  - type: heading
+    heading: GT81 power
+    icon: mdi:telescope
+    badges:
+      - type: entity
+        entity: sensor.gt81_input_voltage
+      - type: entity
+        entity: sensor.gt81_power
+      - type: entity
+        entity: binary_sensor.gt81_overload
+        visibility:
+          - condition: state
+            entity: binary_sensor.gt81_overload
+            state: "on"
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - type: tile
+        entity: switch.gt81_12_v_outputs
+        name: 12 V outputs
+        tap_action:
+          action: toggle
+      - type: tile
+        entity: switch.gt81_adjustable_output
+        name: Adjustable output
+        tap_action:
+          action: toggle
+      - type: tile
+        entity: switch.gt81_usb_ports
+        name: USB ports
+        tap_action:
+          action: toggle
+      - type: tile
+        entity: switch.gt81_automatic_dew_control
+        name: Automatic dew
+        tap_action:
+          action: toggle
+  - type: entities
+    state_color: true
+    entities:
+      - entity: number.gt81_dew_heater_a
+        name: Dew heater A
+      - entity: number.gt81_dew_heater_b
+        name: Dew heater B
+      - entity: sensor.gt81_temperature
+        name: Temperature
+      - entity: sensor.gt81_humidity
+        name: Humidity
+      - entity: sensor.gt81_dew_point
+        name: Dew point
+      - entity: sensor.gt81_current
+        name: Current
+      - entity: sensor.gt81_powered_since
+        name: Powered since
+        format: relative
