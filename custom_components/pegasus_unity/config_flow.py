@@ -75,7 +75,7 @@ class UnityConfigFlow(ConfigFlow, domain=DOMAIN):
             return {"base": "cannot_connect"}
         except UnityError:
             return {"base": "not_unity"}
-        return {} if devices else {"base": "no_boxes"}
+        return {} if devices else {"base": "no_devices"}
 
 
 class UnityOptionsFlow(OptionsFlowWithReload):

@@ -1,0 +1,10769 @@
+{
+ "drivers": {
+  "DMFC": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Environment/Temperature": {
+     "temperature": 8.5
+    },
+    "Environment/Temperature/Compensation": {
+     "enabled": {
+      "state": "ON"
+     },
+     "moveSteps": 7,
+     "temperatureThreshold": {
+      "temperature": 8.5
+     }
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Led": {
+     "state": "ON"
+    },
+    "Motor/Backlash": {
+     "steps": 25000
+    },
+    "Motor/Direction": {
+     "clockwise": false
+    },
+    "Motor/Encoder": {
+     "state": "ON"
+    },
+    "Motor/Limits": {
+     "enabled": false,
+     "maximum": 7,
+     "minimum": 7
+    },
+    "Motor/Move/Status": {
+     "isMoving": false
+    },
+    "Motor/Position": {
+     "steps": 25000
+    },
+    "Motor/Speed": {
+     "speed": 7
+    },
+    "Motor/Type": {
+     "id": 1,
+     "name": "text"
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "GET",
+     "Motor/Limits"
+    ],
+    [
+     "POST",
+     "Motor/Limits/{Minimum}/{Maximum}/{Enabled}"
+    ],
+    [
+     "GET",
+     "Motor/Position"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Absolute/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Relative/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Halt"
+    ],
+    [
+     "GET",
+     "Environment/Temperature"
+    ],
+    [
+     "GET",
+     "Motor/Move/Status"
+    ],
+    [
+     "GET",
+     "Motor/Backlash"
+    ],
+    [
+     "POST",
+     "Motor/Backlash/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Direction"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Clockwise"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Anticlockwise"
+    ],
+    [
+     "POST",
+     "Motor/Sync/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Speed"
+    ],
+    [
+     "POST",
+     "Motor/Speed/{speed}"
+    ],
+    [
+     "GET",
+     "Motor/Encoder"
+    ],
+    [
+     "POST",
+     "Motor/Encoder/On"
+    ],
+    [
+     "POST",
+     "Motor/Encoder/Off"
+    ],
+    [
+     "GET",
+     "Led"
+    ],
+    [
+     "POST",
+     "Led/On"
+    ],
+    [
+     "POST",
+     "Led/Off"
+    ],
+    [
+     "GET",
+     "Motor/Type"
+    ],
+    [
+     "POST",
+     "Motor/Type/DC"
+    ],
+    [
+     "POST",
+     "Motor/Type/Stepper"
+    ],
+    [
+     "GET",
+     "Environment/Temperature/Compensation"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/On"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Off"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Threshold/{temperature}"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Steps/{steps}"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "DewMaster2": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Channel/Info": {
+     "activeChannel": "text",
+     "channels": [
+      "text",
+      "text"
+     ]
+    },
+    "Dew/Hub/Status": {
+     "hub": [
+      {
+       "autoDew": {
+        "control": "Manual"
+       },
+       "autoDewAggressiveness": 7,
+       "name": "text",
+       "portNumber": 1,
+       "power": 40
+      },
+      {
+       "autoDew": {
+        "control": "Manual"
+       },
+       "autoDewAggressiveness": 7,
+       "name": "text",
+       "portNumber": 2,
+       "power": 40
+      }
+     ]
+    },
+    "Environment/Temperature": {
+     "temperature": 8.5
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Hotspot": {
+     "password": "text",
+     "ssid": "text"
+    },
+    "Hotspot/Status": {
+     "status": {
+      "state": "ON"
+     }
+    },
+    "Humidity/Offset": {
+     "value": 1.25
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Temperature/Offset": {
+     "value": 1.25
+    },
+    "Wifi": {
+     "connected": false,
+     "wifiInfo": {
+      "ip": "text",
+      "isSecure": false,
+      "signalStrength": 7,
+      "ssid": "text"
+     }
+    },
+    "Wifi/Channel": {
+     "channel": 7
+    },
+    "Wifi/Scan": {
+     "networks": [
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      },
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      }
+     ]
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "GET",
+     "Channel/Info"
+    ],
+    [
+     "PUT",
+     "Recycle"
+    ],
+    [
+     "GET",
+     "Dew/Hub/Status"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/On/Max"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/{dewPower}"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/Off"
+    ],
+    [
+     "PUT",
+     "SaveDewLevels"
+    ],
+    [
+     "PUT",
+     "Dew/AutoControl/{portNumber}/Manual"
+    ],
+    [
+     "PUT",
+     "Dew/AutoControl/{portNumber}/AutoDew"
+    ],
+    [
+     "PUT",
+     "Dew/AutoControl/{portNumber}/Sensor1"
+    ],
+    [
+     "PUT",
+     "Dew/AutoControl/{portNumber}/Sensor2"
+    ],
+    [
+     "POST",
+     "Dew/Auto/AggressivenessPerPort/{portNumber}/{aggressiveness}"
+    ],
+    [
+     "GET",
+     "Environment/Temperature"
+    ],
+    [
+     "GET",
+     "Hotspot"
+    ],
+    [
+     "GET",
+     "Hotspot/Status"
+    ],
+    [
+     "POST",
+     "Hotspot/On"
+    ],
+    [
+     "POST",
+     "Hotspot/Off"
+    ],
+    [
+     "PUT",
+     "Hotspot/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "GET",
+     "Wifi"
+    ],
+    [
+     "GET",
+     "Wifi/Scan"
+    ],
+    [
+     "PUT",
+     "Wifi/Connect/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "PUT",
+     "Wifi/FactoryReset"
+    ],
+    [
+     "PUT",
+     "Wifi/Channel/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Channel"
+    ],
+    [
+     "GET",
+     "Temperature/Offset"
+    ],
+    [
+     "PUT",
+     "Temperature/Offset/{value}"
+    ],
+    [
+     "GET",
+     "Humidity/Offset"
+    ],
+    [
+     "PUT",
+     "Humidity/Offset/{value}"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "Falcon": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Derotation": {
+     "derotationSpeed": 1.25,
+     "on": false,
+     "solar": false
+    },
+    "Direction": {
+     "clockwise": false
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Move/Status": {
+     "isMoving": false
+    },
+    "Position/Degrees": {
+     "degrees": 123.4
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "POST",
+     "Park"
+    ],
+    [
+     "GET",
+     "Position/Degrees"
+    ],
+    [
+     "GET",
+     "Move/Status"
+    ],
+    [
+     "PUT",
+     "Move/Absolute/{degrees}"
+    ],
+    [
+     "PUT",
+     "Move/Relative/{degrees}"
+    ],
+    [
+     "PUT",
+     "Halt"
+    ],
+    [
+     "POST",
+     "Sync/{degrees}"
+    ],
+    [
+     "GET",
+     "Direction"
+    ],
+    [
+     "POST",
+     "Direction/Clockwise"
+    ],
+    [
+     "POST",
+     "Direction/Anticlockwise"
+    ],
+    [
+     "GET",
+     "Derotation"
+    ],
+    [
+     "PUT",
+     "CalculateDerotation/Alt/{alt}/Az/{az}/Lat/{lat}/Solar/{solar}"
+    ],
+    [
+     "POST",
+     "Derotation/On/Solar/{sol}"
+    ],
+    [
+     "POST",
+     "Derotation/Off/Solar/{sol}"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "FalconV2": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Derotation": {
+     "derotationSpeed": 1.25,
+     "on": false,
+     "solar": false
+    },
+    "Direction": {
+     "clockwise": false
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Hotspot": {
+     "password": "text",
+     "ssid": "text"
+    },
+    "Hotspot/Status": {
+     "status": {
+      "state": "ON"
+     }
+    },
+    "Move/Status": {
+     "isMoving": false
+    },
+    "Position/Degrees": {
+     "degrees": 123.4
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Wifi": {
+     "connected": false,
+     "wifiInfo": {
+      "ip": "text",
+      "isSecure": false,
+      "signalStrength": 7,
+      "ssid": "text"
+     }
+    },
+    "Wifi/Channel": {
+     "channel": 7
+    },
+    "Wifi/Scan": {
+     "networks": [
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      },
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      }
+     ]
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "GET",
+     "Position/Degrees"
+    ],
+    [
+     "GET",
+     "Move/Status"
+    ],
+    [
+     "PUT",
+     "Move/Absolute/{degrees}"
+    ],
+    [
+     "PUT",
+     "Move/Relative/{degrees}"
+    ],
+    [
+     "PUT",
+     "Halt"
+    ],
+    [
+     "POST",
+     "Sync/{degrees}"
+    ],
+    [
+     "GET",
+     "Direction"
+    ],
+    [
+     "POST",
+     "Direction/Clockwise"
+    ],
+    [
+     "POST",
+     "Direction/Anticlockwise"
+    ],
+    [
+     "GET",
+     "Derotation"
+    ],
+    [
+     "PUT",
+     "CalculateDerotation/Alt/{alt}/Az/{az}/Lat/{lat}/Solar/{solar}"
+    ],
+    [
+     "POST",
+     "Derotation/On/Solar/{sol}"
+    ],
+    [
+     "POST",
+     "Derotation/Off/Solar/{sol}"
+    ],
+    [
+     "GET",
+     "Hotspot"
+    ],
+    [
+     "GET",
+     "Hotspot/Status"
+    ],
+    [
+     "POST",
+     "Hotspot/On"
+    ],
+    [
+     "POST",
+     "Hotspot/Off"
+    ],
+    [
+     "PUT",
+     "Hotspot/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "GET",
+     "Wifi"
+    ],
+    [
+     "GET",
+     "Wifi/Scan"
+    ],
+    [
+     "PUT",
+     "Wifi/Connect/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "PUT",
+     "Wifi/FactoryReset"
+    ],
+    [
+     "PUT",
+     "Wifi/Channel/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Channel"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "FlatMaster": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Panel/Brightness": {
+     "level": 50
+    },
+    "Panel/Brightness/Profile": {
+     "profiles": [
+      {
+       "description": "text",
+       "profileID": 1
+      },
+      {
+       "description": "text",
+       "profileID": 2
+      }
+     ]
+    },
+    "Panel/Frequency": {
+     "level": 50
+    },
+    "Panel/Pulse": {
+     "level": 50
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Panel/On"
+    ],
+    [
+     "PUT",
+     "Panel/Off"
+    ],
+    [
+     "PUT",
+     "Panel/Brightness/Profile/{profile}"
+    ],
+    [
+     "GET",
+     "Panel/Brightness/Profile"
+    ],
+    [
+     "GET",
+     "Panel/Brightness"
+    ],
+    [
+     "PUT",
+     "Panel/Brightness/{level}"
+    ],
+    [
+     "PUT",
+     "Panel/Frequency/{level}"
+    ],
+    [
+     "GET",
+     "Panel/Frequency"
+    ],
+    [
+     "PUT",
+     "Panel/Pulse/{level}"
+    ],
+    [
+     "GET",
+     "Panel/Pulse"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "FlatMaster250L": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Panel/Brightness": {
+     "level": 50
+    },
+    "Panel/Brightness/Profile": {
+     "profiles": [
+      {
+       "description": "text",
+       "profileID": 1
+      },
+      {
+       "description": "text",
+       "profileID": 2
+      }
+     ]
+    },
+    "Panel/Frequency": {
+     "level": 50
+    },
+    "Panel/Pulse": {
+     "level": 50
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Panel/On"
+    ],
+    [
+     "PUT",
+     "Panel/Off"
+    ],
+    [
+     "PUT",
+     "Panel/Brightness/Profile/{profile}"
+    ],
+    [
+     "GET",
+     "Panel/Brightness/Profile"
+    ],
+    [
+     "GET",
+     "Panel/Brightness"
+    ],
+    [
+     "PUT",
+     "Panel/Brightness/{level}"
+    ],
+    [
+     "PUT",
+     "Panel/Frequency/{level}"
+    ],
+    [
+     "GET",
+     "Panel/Frequency"
+    ],
+    [
+     "PUT",
+     "Panel/Pulse/{level}"
+    ],
+    [
+     "GET",
+     "Panel/Pulse"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "FlatMasterNeo": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "AutoClose": {
+     "state": "ON"
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Hotspot": {
+     "password": "text",
+     "ssid": "text"
+    },
+    "Hotspot/Status": {
+     "status": {
+      "state": "ON"
+     }
+    },
+    "Humidity/Offset": {
+     "value": 1.25
+    },
+    "Panel/Brightness": {
+     "level": 50
+    },
+    "Report": {
+     "aggressivenessLevel": {
+      "level": 50
+     },
+     "autoClose": {
+      "state": "ON"
+     },
+     "autoDewHeater": {
+      "state": "ON"
+     },
+     "brightness": {
+      "level": 50
+     },
+     "coverDegrees": 7,
+     "coverDegreesMax": 7,
+     "coverState": {
+      "state": "ON"
+     },
+     "dewPoint": 3.4,
+     "dewPower": 7,
+     "humidity": 70,
+     "lightSensor": 7,
+     "panelState": {
+      "state": "ON"
+     },
+     "temperature": 8.5,
+     "upTime": "2.03:04:05.0000000"
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Temperature/Offset": {
+     "value": 1.25
+    },
+    "Threshold": {
+     "value": 1.25
+    },
+    "Wifi": {
+     "connected": false,
+     "wifiInfo": {
+      "ip": "text",
+      "isSecure": false,
+      "signalStrength": 7,
+      "ssid": "text"
+     }
+    },
+    "Wifi/Channel": {
+     "channel": 7
+    },
+    "Wifi/Scan": {
+     "networks": [
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      },
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      }
+     ]
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Panel/On"
+    ],
+    [
+     "PUT",
+     "Panel/Off"
+    ],
+    [
+     "PUT",
+     "Cover/Open"
+    ],
+    [
+     "PUT",
+     "AutoClose/On"
+    ],
+    [
+     "GET",
+     "AutoClose"
+    ],
+    [
+     "PUT",
+     "AutoClose/Off"
+    ],
+    [
+     "PUT",
+     "AutoHeat/Off"
+    ],
+    [
+     "PUT",
+     "AutoHeat/On"
+    ],
+    [
+     "PUT",
+     "Cover/Close"
+    ],
+    [
+     "PUT",
+     "CoverLimit/{level}"
+    ],
+    [
+     "PUT",
+     "Cover/Halt"
+    ],
+    [
+     "PUT",
+     "SaveDewLevels"
+    ],
+    [
+     "POST",
+     "Dew/Auto/{level}"
+    ],
+    [
+     "PUT",
+     "DewPower/{level}"
+    ],
+    [
+     "GET",
+     "Panel/Brightness"
+    ],
+    [
+     "PUT",
+     "Panel/Brightness/{level}"
+    ],
+    [
+     "GET",
+     "Report"
+    ],
+    [
+     "GET",
+     "Temperature/Offset"
+    ],
+    [
+     "PUT",
+     "Temperature/Offset/{value}"
+    ],
+    [
+     "GET",
+     "Humidity/Offset"
+    ],
+    [
+     "PUT",
+     "Humidity/Offset/{value}"
+    ],
+    [
+     "GET",
+     "Threshold"
+    ],
+    [
+     "PUT",
+     "Threshold/{value}"
+    ],
+    [
+     "GET",
+     "Hotspot"
+    ],
+    [
+     "GET",
+     "Hotspot/Status"
+    ],
+    [
+     "POST",
+     "Hotspot/On"
+    ],
+    [
+     "POST",
+     "Hotspot/Off"
+    ],
+    [
+     "PUT",
+     "Hotspot/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "GET",
+     "Wifi"
+    ],
+    [
+     "GET",
+     "Wifi/Scan"
+    ],
+    [
+     "PUT",
+     "Wifi/Connect/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "PUT",
+     "Wifi/FactoryReset"
+    ],
+    [
+     "PUT",
+     "Wifi/Channel/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Channel"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "FlatMasterWiFi": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Hotspot": {
+     "password": "text",
+     "ssid": "text"
+    },
+    "Hotspot/Status": {
+     "status": {
+      "state": "ON"
+     }
+    },
+    "Panel/Brightness": {
+     "level": 50
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Wifi": {
+     "connected": false,
+     "wifiInfo": {
+      "ip": "text",
+      "isSecure": false,
+      "signalStrength": 7,
+      "ssid": "text"
+     }
+    },
+    "Wifi/Channel": {
+     "channel": 7
+    },
+    "Wifi/Scan": {
+     "networks": [
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      },
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      }
+     ]
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Panel/On"
+    ],
+    [
+     "PUT",
+     "Panel/Off"
+    ],
+    [
+     "GET",
+     "Panel/Brightness"
+    ],
+    [
+     "PUT",
+     "Panel/Brightness/{level}"
+    ],
+    [
+     "GET",
+     "Hotspot"
+    ],
+    [
+     "GET",
+     "Hotspot/Status"
+    ],
+    [
+     "POST",
+     "Hotspot/On"
+    ],
+    [
+     "POST",
+     "Hotspot/Off"
+    ],
+    [
+     "PUT",
+     "Hotspot/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "GET",
+     "Wifi"
+    ],
+    [
+     "GET",
+     "Wifi/Scan"
+    ],
+    [
+     "PUT",
+     "Wifi/Connect/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "PUT",
+     "Wifi/FactoryReset"
+    ],
+    [
+     "PUT",
+     "Wifi/Channel/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Channel"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "FocusCube": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Environment/Temperature": {
+     "temperature": 8.5
+    },
+    "Environment/Temperature/Compensation": {
+     "enabled": {
+      "state": "ON"
+     },
+     "moveSteps": 7,
+     "temperatureThreshold": {
+      "temperature": 8.5
+     }
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Led": {
+     "state": "ON"
+    },
+    "Motor/Backlash": {
+     "steps": 25000
+    },
+    "Motor/Direction": {
+     "clockwise": false
+    },
+    "Motor/Encoder": {
+     "state": "ON"
+    },
+    "Motor/Limits": {
+     "enabled": false,
+     "maximum": 7,
+     "minimum": 7
+    },
+    "Motor/Move/Status": {
+     "isMoving": false
+    },
+    "Motor/Position": {
+     "steps": 25000
+    },
+    "Motor/Speed": {
+     "speed": 7
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "OPTIONS",
+     "Command/{cmd}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "GET",
+     "Motor/Limits"
+    ],
+    [
+     "POST",
+     "Motor/Limits/{Minimum}/{Maximum}/{Enabled}"
+    ],
+    [
+     "GET",
+     "Motor/Position"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Absolute/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Relative/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Halt"
+    ],
+    [
+     "GET",
+     "Environment/Temperature"
+    ],
+    [
+     "GET",
+     "Motor/Move/Status"
+    ],
+    [
+     "GET",
+     "Motor/Backlash"
+    ],
+    [
+     "POST",
+     "Motor/Backlash/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Direction"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Clockwise"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Anticlockwise"
+    ],
+    [
+     "POST",
+     "Motor/Sync/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Speed"
+    ],
+    [
+     "POST",
+     "Motor/Speed/{speed}"
+    ],
+    [
+     "GET",
+     "Motor/Encoder"
+    ],
+    [
+     "POST",
+     "Motor/Encoder/On"
+    ],
+    [
+     "POST",
+     "Motor/Encoder/Off"
+    ],
+    [
+     "GET",
+     "Led"
+    ],
+    [
+     "POST",
+     "Led/On"
+    ],
+    [
+     "POST",
+     "Led/Off"
+    ],
+    [
+     "GET",
+     "Environment/Temperature/Compensation"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/On"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Off"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Threshold/{temperature}"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Steps/{steps}"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "FocusCube3": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Environment/Temperature": {
+     "temperature": 8.5
+    },
+    "Environment/Temperature/Compensation": {
+     "enabled": {
+      "state": "ON"
+     },
+     "moveSteps": 7,
+     "temperatureThreshold": {
+      "temperature": 8.5
+     }
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Hotspot": {
+     "password": "text",
+     "ssid": "text"
+    },
+    "Hotspot/Status": {
+     "status": {
+      "state": "ON"
+     }
+    },
+    "Motor/Backlash": {
+     "steps": 25000
+    },
+    "Motor/Direction": {
+     "clockwise": false
+    },
+    "Motor/Limits": {
+     "enabled": false,
+     "maximum": 7,
+     "minimum": 7
+    },
+    "Motor/Move/Status": {
+     "isMoving": false
+    },
+    "Motor/Position": {
+     "steps": 25000
+    },
+    "Motor/Speed": {
+     "speed": 7
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Wifi": {
+     "connected": false,
+     "wifiInfo": {
+      "ip": "text",
+      "isSecure": false,
+      "signalStrength": 7,
+      "ssid": "text"
+     }
+    },
+    "Wifi/Channel": {
+     "channel": 7
+    },
+    "Wifi/Scan": {
+     "networks": [
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      },
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      }
+     ]
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "OPTIONS",
+     "Command/{cmd}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "GET",
+     "Motor/Limits"
+    ],
+    [
+     "POST",
+     "Motor/Limits/{Minimum}/{Maximum}/{Enabled}"
+    ],
+    [
+     "GET",
+     "Motor/Position"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Absolute/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Relative/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Halt"
+    ],
+    [
+     "GET",
+     "Environment/Temperature"
+    ],
+    [
+     "GET",
+     "Motor/Move/Status"
+    ],
+    [
+     "GET",
+     "Motor/Backlash"
+    ],
+    [
+     "POST",
+     "Motor/Backlash/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Direction"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Clockwise"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Anticlockwise"
+    ],
+    [
+     "POST",
+     "Motor/Sync/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Speed"
+    ],
+    [
+     "POST",
+     "Motor/Speed/{speed}"
+    ],
+    [
+     "GET",
+     "Environment/Temperature/Compensation"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/On"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Off"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Threshold/{temperature}"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Steps/{steps}"
+    ],
+    [
+     "GET",
+     "Hotspot"
+    ],
+    [
+     "GET",
+     "Hotspot/Status"
+    ],
+    [
+     "POST",
+     "Hotspot/On"
+    ],
+    [
+     "POST",
+     "Hotspot/Off"
+    ],
+    [
+     "PUT",
+     "Hotspot/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "GET",
+     "Wifi"
+    ],
+    [
+     "GET",
+     "Wifi/Scan"
+    ],
+    [
+     "PUT",
+     "Wifi/Connect/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "PUT",
+     "Wifi/FactoryReset"
+    ],
+    [
+     "PUT",
+     "Wifi/Channel/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Channel"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "FocusCubeZero": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Environment/Temperature": {
+     "temperature": 8.5
+    },
+    "Environment/Temperature/Compensation": {
+     "enabled": {
+      "state": "ON"
+     },
+     "moveSteps": 7,
+     "temperatureThreshold": {
+      "temperature": 8.5
+     }
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Led": {
+     "state": "ON"
+    },
+    "Motor/Backlash": {
+     "steps": 25000
+    },
+    "Motor/Direction": {
+     "clockwise": false
+    },
+    "Motor/Encoder": {
+     "state": "ON"
+    },
+    "Motor/Limits": {
+     "enabled": false,
+     "maximum": 7,
+     "minimum": 7
+    },
+    "Motor/Move/Status": {
+     "isMoving": false
+    },
+    "Motor/Position": {
+     "steps": 25000
+    },
+    "Motor/Speed": {
+     "speed": 7
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "GET",
+     "Motor/Limits"
+    ],
+    [
+     "POST",
+     "Motor/Limits/{Minimum}/{Maximum}/{Enabled}"
+    ],
+    [
+     "GET",
+     "Motor/Position"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Absolute/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Relative/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Halt"
+    ],
+    [
+     "GET",
+     "Environment/Temperature"
+    ],
+    [
+     "GET",
+     "Motor/Move/Status"
+    ],
+    [
+     "GET",
+     "Motor/Backlash"
+    ],
+    [
+     "POST",
+     "Motor/Backlash/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Direction"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Clockwise"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Anticlockwise"
+    ],
+    [
+     "POST",
+     "Motor/Sync/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Speed"
+    ],
+    [
+     "POST",
+     "Motor/Speed/{speed}"
+    ],
+    [
+     "GET",
+     "Motor/Encoder"
+    ],
+    [
+     "POST",
+     "Motor/Encoder/On"
+    ],
+    [
+     "POST",
+     "Motor/Encoder/Off"
+    ],
+    [
+     "GET",
+     "Led"
+    ],
+    [
+     "POST",
+     "Led/On"
+    ],
+    [
+     "POST",
+     "Led/Off"
+    ],
+    [
+     "GET",
+     "Environment/Temperature/Compensation"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/On"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Off"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Threshold/{temperature}"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Steps/{steps}"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "Indigo": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "FilterOffset": {
+     "steps": 25000
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Position": {
+     "position": 2
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Status": {
+     "isMoving": false
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Init"
+    ],
+    [
+     "PUT",
+     "Move/{position}"
+    ],
+    [
+     "GET",
+     "Position"
+    ],
+    [
+     "GET",
+     "Status"
+    ],
+    [
+     "GET",
+     "FilterOffset"
+    ],
+    [
+     "PUT",
+     "FilterOffset/{steps}"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "NYX101": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Align/GetModel": {
+     "alignmentModelPoints": [
+      {
+       "corrected": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       },
+       "pierSide": {
+        "point": "text"
+       },
+       "target": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       }
+      },
+      {
+       "corrected": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       },
+       "pierSide": {
+        "point": "text"
+       },
+       "target": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       }
+      }
+     ],
+     "cellestialPoleCorrectionAlt": 7,
+     "cellestialPoleCorrectionAz": 7,
+     "correctionDec": 7,
+     "correctionRA": 7,
+     "dfCor": 7,
+     "doCor": 7,
+     "pdCor": 7,
+     "tfCor": 7
+    },
+    "Altitude": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "AutoMeridianFlip": {
+     "volt": 12.1
+    },
+    "Azimuth": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Backlash/Dec": {
+     "axis": "text",
+     "value": 7
+    },
+    "Backlash/RA": {
+     "axis": "text",
+     "value": 7
+    },
+    "Channel/Info": {
+     "activeChannel": "text",
+     "channels": [
+      "text",
+      "text"
+     ]
+    },
+    "CustomLimits": {
+     "eastSteps": 7,
+     "westSteps": 7
+    },
+    "Date": {
+     "day": 7,
+     "month": 7,
+     "standardFormat": "12:34:56",
+     "year": 7
+    },
+    "Declination": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Elevation": {
+     "meters": 7
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "GuideRate": {
+     "rate": 1.25
+    },
+    "Home": {
+     "equatorial": {
+      "declination": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "rightAscension": {
+       "dh": {
+        "decimalHours": 5.5
+       },
+       "hms": {
+        "hour": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     },
+     "horizontal": {
+      "altitude": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "azimuth": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     }
+    },
+    "Hotspot": {
+     "password": "text",
+     "ssid": "text"
+    },
+    "Hotspot/Status": {
+     "status": {
+      "state": "ON"
+     }
+    },
+    "Latitude": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Leveller": {
+     "pitch": 1.25,
+     "roll": 1.25
+    },
+    "Limit/Elevation": {
+     "higher": 7,
+     "lower": 7
+    },
+    "Limit/Meridian": {
+     "eastMinutes": 7,
+     "westMinutes": 7
+    },
+    "Longitude": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Mode": {
+     "mode": "Equatorial"
+    },
+    "MoveSpeed": {
+     "moveSpeedDEC": {
+      "degreesPerSecond": 1.25
+     },
+     "moveSpeedRA": {
+      "degreesPerSecond": 1.25
+     }
+    },
+    "Park": {
+     "equatorial": {
+      "declination": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "rightAscension": {
+       "dh": {
+        "decimalHours": 5.5
+       },
+       "hms": {
+        "hour": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     },
+     "horizontal": {
+      "altitude": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "azimuth": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     }
+    },
+    "RightAscension": {
+     "dh": {
+      "decimalHours": 5.5
+     },
+     "hms": {
+      "hour": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "SiderealTime": {
+     "dh": {
+      "decimalHours": 5.5
+     },
+     "hms": {
+      "hour": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "SlewRate": {
+     "value": 1.25
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Time": {
+     "hour": 7,
+     "minute": 7,
+     "second": 7,
+     "standardFormat": "12:34:56"
+    },
+    "TrackingRate/DEC/Offset": {
+     "offset": 1.25
+    },
+    "TrackingRate/DEC/OffsetToArcSec": {
+     "offset": 1.25
+    },
+    "TrackingRate/RA/Offset": {
+     "offset": 1.25
+    },
+    "TrackingRate/RA/OffsetToArcSec": {
+     "offset": 1.25
+    },
+    "UTCOffset": {
+     "offset": "text",
+     "standardFormat": "12:34:56"
+    },
+    "UranusAggregateReport": {
+     "absolutePressure": {
+      "hPa": 1012.5
+     },
+     "altitude": {
+      "meters": 7
+     },
+     "barometricAltitude": {
+      "meters": 7
+     },
+     "cloudCoverage": {
+      "percentage": 30
+     },
+     "dateTime": "2026-12-18T21:00:00Z",
+     "dewPoint": {
+      "temperature": 8.5
+     },
+     "illuminance": {
+      "lux": 0.02
+     },
+     "isGpsFixed": false,
+     "latitude": {
+      "dd": {
+       "decimalDegree": 45.25
+      },
+      "dms": {
+       "degree": 7,
+       "minute": 7,
+       "second": 1.25,
+       "standardFormat": "12:34:56"
+      }
+     },
+     "longitude": {
+      "dd": {
+       "decimalDegree": 45.25
+      },
+      "dms": {
+       "degree": 7,
+       "minute": 7,
+       "second": 1.25,
+       "standardFormat": "12:34:56"
+      }
+     },
+     "nelm": {
+      "vMag": 5.9
+     },
+     "relativeHumidity": {
+      "percentage": 30
+     },
+     "relativePressure": {
+      "hPa": 1012.5
+     },
+     "skyQuality": {
+      "mpsas": 20.1
+     },
+     "skyTemperature": {
+      "temperature": 8.5
+     },
+     "temperature": {
+      "temperature": 8.5
+     },
+     "temperatureDifference": {
+      "temperature": 8.5
+     },
+     "totalSatellites": 7
+    },
+    "Voltage": {
+     "volt": 12.1
+    },
+    "Wifi": {
+     "connected": false,
+     "wifiInfo": {
+      "ip": "text",
+      "isSecure": false,
+      "signalStrength": 7,
+      "ssid": "text"
+     }
+    },
+    "Wifi/Channel": {
+     "channel": 7
+    },
+    "Wifi/Power": {
+     "power": 40
+    },
+    "Wifi/Scan": {
+     "networks": [
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      },
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      }
+     ]
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "GET",
+     "Channel/Info"
+    ],
+    [
+     "GET",
+     "RightAscension"
+    ],
+    [
+     "GET",
+     "Declination"
+    ],
+    [
+     "GET",
+     "Azimuth"
+    ],
+    [
+     "GET",
+     "Altitude"
+    ],
+    [
+     "GET",
+     "SiderealTime"
+    ],
+    [
+     "GET",
+     "Home"
+    ],
+    [
+     "POST",
+     "Home"
+    ],
+    [
+     "PUT",
+     "GoTo/Home"
+    ],
+    [
+     "GET",
+     "Park"
+    ],
+    [
+     "POST",
+     "Park"
+    ],
+    [
+     "PUT",
+     "GoTo/Park"
+    ],
+    [
+     "POST",
+     "UnPark"
+    ],
+    [
+     "GET",
+     "GuideRate"
+    ],
+    [
+     "PUT",
+     "GuideRate/{rate}"
+    ],
+    [
+     "PUT",
+     "Pulse/North/{value}"
+    ],
+    [
+     "PUT",
+     "Pulse/South/{value}"
+    ],
+    [
+     "PUT",
+     "Pulse/East/{value}"
+    ],
+    [
+     "PUT",
+     "Pulse/West/{value}"
+    ],
+    [
+     "PUT",
+     "Sync/{RA}/{DEC}"
+    ],
+    [
+     "GET",
+     "Elevation"
+    ],
+    [
+     "PUT",
+     "Elevation/{meters}"
+    ],
+    [
+     "PUT",
+     "GoTo/Alt/{ALT}/Az/{AZ}"
+    ],
+    [
+     "PUT",
+     "GoTo/Ra/{RA}/Dec/{DEC}"
+    ],
+    [
+     "GET",
+     "MoveSpeed"
+    ],
+    [
+     "POST",
+     "MoveSpeed/{degreesPerSecond}"
+    ],
+    [
+     "POST",
+     "MoveSpeed/RA/{degreesPerSecond}"
+    ],
+    [
+     "POST",
+     "MoveSpeed/DEC/{degreesPerSecond}"
+    ],
+    [
+     "PUT",
+     "Move/North"
+    ],
+    [
+     "PUT",
+     "Move/South"
+    ],
+    [
+     "PUT",
+     "Move/East"
+    ],
+    [
+     "PUT",
+     "Move/West"
+    ],
+    [
+     "PUT",
+     "Move/Spiral"
+    ],
+    [
+     "PUT",
+     "Halt"
+    ],
+    [
+     "PUT",
+     "Halt/East"
+    ],
+    [
+     "PUT",
+     "Halt/West"
+    ],
+    [
+     "PUT",
+     "Halt/North"
+    ],
+    [
+     "PUT",
+     "Halt/South"
+    ],
+    [
+     "POST",
+     "Tracking/Sidereal"
+    ],
+    [
+     "POST",
+     "Tracking/Lunar"
+    ],
+    [
+     "POST",
+     "Tracking/Solar"
+    ],
+    [
+     "POST",
+     "Tracking/King"
+    ],
+    [
+     "POST",
+     "Tracking/On"
+    ],
+    [
+     "POST",
+     "Tracking/Off"
+    ],
+    [
+     "POST",
+     "Buzzer/On"
+    ],
+    [
+     "POST",
+     "Buzzer/Off"
+    ],
+    [
+     "POST",
+     "RefractionCompensation/On"
+    ],
+    [
+     "PUT",
+     "TrackingRate/Offset/DEC/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/DEC/Offset"
+    ],
+    [
+     "PUT",
+     "TrackingRate/RA/Offset/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/RA/Offset"
+    ],
+    [
+     "PUT",
+     "TrackingRate/OffsetToArcSec/DEC/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/DEC/OffsetToArcSec"
+    ],
+    [
+     "PUT",
+     "TrackingRate/RA/OffsetToArcSec/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/RA/OffsetToArcSec"
+    ],
+    [
+     "POST",
+     "RefractionCompensation/Off"
+    ],
+    [
+     "GET",
+     "Date"
+    ],
+    [
+     "POST",
+     "Date/{month}/{day}/{year}"
+    ],
+    [
+     "GET",
+     "Time"
+    ],
+    [
+     "POST",
+     "Time/{hour}/{minute}/{second}"
+    ],
+    [
+     "GET",
+     "UTCOffset"
+    ],
+    [
+     "POST",
+     "UTCOffset/{offset}"
+    ],
+    [
+     "GET",
+     "Latitude"
+    ],
+    [
+     "POST",
+     "Latitude/{lat}"
+    ],
+    [
+     "GET",
+     "Longitude"
+    ],
+    [
+     "POST",
+     "Longitude/{lon}"
+    ],
+    [
+     "PUT",
+     "SwapPier"
+    ],
+    [
+     "GET",
+     "SlewRate"
+    ],
+    [
+     "PUT",
+     "SlewRate/{rate}"
+    ],
+    [
+     "GET",
+     "Limit/Meridian"
+    ],
+    [
+     "PUT",
+     "Limit/Meridian/East/{east}/West/{west}"
+    ],
+    [
+     "PUT",
+     "Limits/Set"
+    ],
+    [
+     "PUT",
+     "Limits/Clear"
+    ],
+    [
+     "GET",
+     "Limit/Elevation"
+    ],
+    [
+     "PUT",
+     "Limit/Elevation/Lower/{lower}/Higher/{higher}"
+    ],
+    [
+     "GET",
+     "Backlash/Dec"
+    ],
+    [
+     "PUT",
+     "Backlash/Dec/{value}"
+    ],
+    [
+     "GET",
+     "Backlash/RA"
+    ],
+    [
+     "PUT",
+     "Backlash/RA/{value}"
+    ],
+    [
+     "GET",
+     "Leveller"
+    ],
+    [
+     "PUT",
+     "Leveller/Reset"
+    ],
+    [
+     "PUT",
+     "Leveller/On"
+    ],
+    [
+     "PUT",
+     "Leveller/Off"
+    ],
+    [
+     "PUT",
+     "Align/Initiate/{stars}"
+    ],
+    [
+     "PUT",
+     "Align/AddPoint"
+    ],
+    [
+     "GET",
+     "Align/GetModel"
+    ],
+    [
+     "POST",
+     "Align/Store"
+    ],
+    [
+     "GET",
+     "Mode"
+    ],
+    [
+     "PUT",
+     "Mode/AltAz"
+    ],
+    [
+     "PUT",
+     "Mode/Equatorial"
+    ],
+    [
+     "GET",
+     "Hotspot"
+    ],
+    [
+     "GET",
+     "Hotspot/Status"
+    ],
+    [
+     "POST",
+     "Hotspot/On"
+    ],
+    [
+     "POST",
+     "Hotspot/Off"
+    ],
+    [
+     "PUT",
+     "Hotspot/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "GET",
+     "Wifi"
+    ],
+    [
+     "GET",
+     "Wifi/Scan"
+    ],
+    [
+     "PUT",
+     "Wifi/Connect/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "PUT",
+     "Wifi/FactoryReset"
+    ],
+    [
+     "PUT",
+     "Wifi/Disconnect"
+    ],
+    [
+     "PUT",
+     "Wifi/Power/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Power"
+    ],
+    [
+     "PUT",
+     "Wifi/Channel/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Channel"
+    ],
+    [
+     "GET",
+     "Voltage"
+    ],
+    [
+     "GET",
+     "AutoMeridianFlip"
+    ],
+    [
+     "POST",
+     "AutoMeridianFlip/On"
+    ],
+    [
+     "POST",
+     "AutoMeridianFlip/Off"
+    ],
+    [
+     "GET",
+     "UranusAggregateReport"
+    ],
+    [
+     "PUT",
+     "ResetAlignmentCoefficients"
+    ],
+    [
+     "PUT",
+     "MoveToPolar"
+    ],
+    [
+     "PUT",
+     "FactoryDefaults"
+    ],
+    [
+     "PUT",
+     "AddAlignPointEx/Ra/{RA}/Dec/{DEC}"
+    ],
+    [
+     "PUT",
+     "BuildAlgnmentModel"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ],
+    [
+     "GET",
+     "CustomLimits"
+    ]
+   ]
+  },
+  "NYX101Pro": {
+   "examples": {
+    "Accelerometer": {
+     "accelerometer": false
+    },
+    "Active": {
+     "state": "ON"
+    },
+    "Align/GetModel": {
+     "alignmentModelPoints": [
+      {
+       "corrected": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       },
+       "pierSide": {
+        "point": "text"
+       },
+       "target": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       }
+      },
+      {
+       "corrected": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       },
+       "pierSide": {
+        "point": "text"
+       },
+       "target": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       }
+      }
+     ],
+     "cellestialPoleCorrectionAlt": 7,
+     "cellestialPoleCorrectionAz": 7,
+     "correctionDec": 7,
+     "correctionRA": 7,
+     "dfCor": 7,
+     "doCor": 7,
+     "pdCor": 7,
+     "tfCor": 7
+    },
+    "Altitude": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "AutoMeridianFlip": {
+     "volt": 12.1
+    },
+    "Azimuth": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Backlash/Dec": {
+     "axis": "text",
+     "value": 7
+    },
+    "Backlash/RA": {
+     "axis": "text",
+     "value": 7
+    },
+    "Channel/Info": {
+     "activeChannel": "text",
+     "channels": [
+      "text",
+      "text"
+     ]
+    },
+    "CustomLimits": {
+     "eastSteps": 7,
+     "westSteps": 7
+    },
+    "Date": {
+     "day": 7,
+     "month": 7,
+     "standardFormat": "12:34:56",
+     "year": 7
+    },
+    "Declination": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Elevation": {
+     "meters": 7
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "GuideRate": {
+     "rate": 1.25
+    },
+    "Home": {
+     "equatorial": {
+      "declination": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "rightAscension": {
+       "dh": {
+        "decimalHours": 5.5
+       },
+       "hms": {
+        "hour": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     },
+     "horizontal": {
+      "altitude": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "azimuth": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     }
+    },
+    "Hotspot": {
+     "password": "text",
+     "ssid": "text"
+    },
+    "Hotspot/Status": {
+     "status": {
+      "state": "ON"
+     }
+    },
+    "Latitude": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Leveller": {
+     "pitch": 1.25,
+     "roll": 1.25
+    },
+    "Limit/Elevation": {
+     "higher": 7,
+     "lower": 7
+    },
+    "Limit/Meridian": {
+     "eastMinutes": 7,
+     "westMinutes": 7
+    },
+    "Longitude": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Mode": {
+     "mode": "Equatorial"
+    },
+    "MoveSpeed": {
+     "moveSpeedDEC": {
+      "degreesPerSecond": 1.25
+     },
+     "moveSpeedRA": {
+      "degreesPerSecond": 1.25
+     }
+    },
+    "Park": {
+     "equatorial": {
+      "declination": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "rightAscension": {
+       "dh": {
+        "decimalHours": 5.5
+       },
+       "hms": {
+        "hour": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     },
+     "horizontal": {
+      "altitude": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "azimuth": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     }
+    },
+    "RightAscension": {
+     "dh": {
+      "decimalHours": 5.5
+     },
+     "hms": {
+      "hour": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "SiderealTime": {
+     "dh": {
+      "decimalHours": 5.5
+     },
+     "hms": {
+      "hour": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "SlewRate": {
+     "value": 1.25
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Time": {
+     "hour": 7,
+     "minute": 7,
+     "second": 7,
+     "standardFormat": "12:34:56"
+    },
+    "TrackingRate/DEC/Offset": {
+     "offset": 1.25
+    },
+    "TrackingRate/DEC/OffsetToArcSec": {
+     "offset": 1.25
+    },
+    "TrackingRate/RA/Offset": {
+     "offset": 1.25
+    },
+    "TrackingRate/RA/OffsetToArcSec": {
+     "offset": 1.25
+    },
+    "UTCOffset": {
+     "offset": "text",
+     "standardFormat": "12:34:56"
+    },
+    "UranusAggregateReport": {
+     "absolutePressure": {
+      "hPa": 1012.5
+     },
+     "altitude": {
+      "meters": 7
+     },
+     "barometricAltitude": {
+      "meters": 7
+     },
+     "cloudCoverage": {
+      "percentage": 30
+     },
+     "dateTime": "2026-12-18T21:00:00Z",
+     "dewPoint": {
+      "temperature": 8.5
+     },
+     "illuminance": {
+      "lux": 0.02
+     },
+     "isGpsFixed": false,
+     "latitude": {
+      "dd": {
+       "decimalDegree": 45.25
+      },
+      "dms": {
+       "degree": 7,
+       "minute": 7,
+       "second": 1.25,
+       "standardFormat": "12:34:56"
+      }
+     },
+     "longitude": {
+      "dd": {
+       "decimalDegree": 45.25
+      },
+      "dms": {
+       "degree": 7,
+       "minute": 7,
+       "second": 1.25,
+       "standardFormat": "12:34:56"
+      }
+     },
+     "nelm": {
+      "vMag": 5.9
+     },
+     "relativeHumidity": {
+      "percentage": 30
+     },
+     "relativePressure": {
+      "hPa": 1012.5
+     },
+     "skyQuality": {
+      "mpsas": 20.1
+     },
+     "skyTemperature": {
+      "temperature": 8.5
+     },
+     "temperature": {
+      "temperature": 8.5
+     },
+     "temperatureDifference": {
+      "temperature": 8.5
+     },
+     "totalSatellites": 7
+    },
+    "Voltage": {
+     "volt": 12.1
+    },
+    "Wifi": {
+     "connected": false,
+     "wifiInfo": {
+      "ip": "text",
+      "isSecure": false,
+      "signalStrength": 7,
+      "ssid": "text"
+     }
+    },
+    "Wifi/Channel": {
+     "channel": 7
+    },
+    "Wifi/Power": {
+     "power": 40
+    },
+    "Wifi/Scan": {
+     "networks": [
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      },
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      }
+     ]
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "GET",
+     "Channel/Info"
+    ],
+    [
+     "GET",
+     "RightAscension"
+    ],
+    [
+     "GET",
+     "Declination"
+    ],
+    [
+     "GET",
+     "Azimuth"
+    ],
+    [
+     "GET",
+     "Altitude"
+    ],
+    [
+     "GET",
+     "SiderealTime"
+    ],
+    [
+     "GET",
+     "Home"
+    ],
+    [
+     "POST",
+     "Home"
+    ],
+    [
+     "PUT",
+     "GoTo/Home"
+    ],
+    [
+     "GET",
+     "Park"
+    ],
+    [
+     "POST",
+     "Park"
+    ],
+    [
+     "PUT",
+     "GoTo/Park"
+    ],
+    [
+     "POST",
+     "UnPark"
+    ],
+    [
+     "GET",
+     "GuideRate"
+    ],
+    [
+     "PUT",
+     "GuideRate/{rate}"
+    ],
+    [
+     "PUT",
+     "Pulse/North/{value}"
+    ],
+    [
+     "PUT",
+     "Pulse/South/{value}"
+    ],
+    [
+     "PUT",
+     "Pulse/East/{value}"
+    ],
+    [
+     "PUT",
+     "Pulse/West/{value}"
+    ],
+    [
+     "PUT",
+     "Sync/{RA}/{DEC}"
+    ],
+    [
+     "GET",
+     "Elevation"
+    ],
+    [
+     "PUT",
+     "Elevation/{meters}"
+    ],
+    [
+     "PUT",
+     "GoTo/Alt/{ALT}/Az/{AZ}"
+    ],
+    [
+     "PUT",
+     "GoTo/Ra/{RA}/Dec/{DEC}"
+    ],
+    [
+     "GET",
+     "MoveSpeed"
+    ],
+    [
+     "POST",
+     "MoveSpeed/{degreesPerSecond}"
+    ],
+    [
+     "POST",
+     "MoveSpeed/RA/{degreesPerSecond}"
+    ],
+    [
+     "POST",
+     "MoveSpeed/DEC/{degreesPerSecond}"
+    ],
+    [
+     "PUT",
+     "Move/North"
+    ],
+    [
+     "PUT",
+     "Move/South"
+    ],
+    [
+     "PUT",
+     "Move/East"
+    ],
+    [
+     "PUT",
+     "Move/West"
+    ],
+    [
+     "PUT",
+     "Move/Spiral"
+    ],
+    [
+     "PUT",
+     "Halt"
+    ],
+    [
+     "PUT",
+     "Halt/East"
+    ],
+    [
+     "PUT",
+     "Halt/West"
+    ],
+    [
+     "PUT",
+     "Halt/North"
+    ],
+    [
+     "PUT",
+     "Halt/South"
+    ],
+    [
+     "POST",
+     "Tracking/Sidereal"
+    ],
+    [
+     "POST",
+     "Tracking/Lunar"
+    ],
+    [
+     "POST",
+     "Tracking/Solar"
+    ],
+    [
+     "POST",
+     "Tracking/King"
+    ],
+    [
+     "POST",
+     "Tracking/On"
+    ],
+    [
+     "POST",
+     "Tracking/Off"
+    ],
+    [
+     "POST",
+     "Buzzer/On"
+    ],
+    [
+     "POST",
+     "Buzzer/Off"
+    ],
+    [
+     "POST",
+     "RefractionCompensation/On"
+    ],
+    [
+     "PUT",
+     "TrackingRate/Offset/DEC/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/DEC/Offset"
+    ],
+    [
+     "PUT",
+     "TrackingRate/RA/Offset/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/RA/Offset"
+    ],
+    [
+     "PUT",
+     "TrackingRate/OffsetToArcSec/DEC/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/DEC/OffsetToArcSec"
+    ],
+    [
+     "PUT",
+     "TrackingRate/RA/OffsetToArcSec/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/RA/OffsetToArcSec"
+    ],
+    [
+     "POST",
+     "RefractionCompensation/Off"
+    ],
+    [
+     "GET",
+     "Date"
+    ],
+    [
+     "POST",
+     "Date/{month}/{day}/{year}"
+    ],
+    [
+     "GET",
+     "Time"
+    ],
+    [
+     "POST",
+     "Time/{hour}/{minute}/{second}"
+    ],
+    [
+     "GET",
+     "UTCOffset"
+    ],
+    [
+     "POST",
+     "UTCOffset/{offset}"
+    ],
+    [
+     "GET",
+     "Latitude"
+    ],
+    [
+     "POST",
+     "Latitude/{lat}"
+    ],
+    [
+     "GET",
+     "Longitude"
+    ],
+    [
+     "POST",
+     "Longitude/{lon}"
+    ],
+    [
+     "PUT",
+     "SwapPier"
+    ],
+    [
+     "GET",
+     "SlewRate"
+    ],
+    [
+     "PUT",
+     "SlewRate/{rate}"
+    ],
+    [
+     "GET",
+     "Limit/Meridian"
+    ],
+    [
+     "PUT",
+     "Limit/Meridian/East/{east}/West/{west}"
+    ],
+    [
+     "PUT",
+     "Limits/Set"
+    ],
+    [
+     "PUT",
+     "Limits/Clear"
+    ],
+    [
+     "GET",
+     "Limit/Elevation"
+    ],
+    [
+     "PUT",
+     "Limit/Elevation/Lower/{lower}/Higher/{higher}"
+    ],
+    [
+     "GET",
+     "Backlash/Dec"
+    ],
+    [
+     "PUT",
+     "Backlash/Dec/{value}"
+    ],
+    [
+     "GET",
+     "Backlash/RA"
+    ],
+    [
+     "PUT",
+     "Backlash/RA/{value}"
+    ],
+    [
+     "GET",
+     "Leveller"
+    ],
+    [
+     "PUT",
+     "Leveller/Reset"
+    ],
+    [
+     "PUT",
+     "Leveller/On"
+    ],
+    [
+     "PUT",
+     "Leveller/Off"
+    ],
+    [
+     "GET",
+     "Accelerometer"
+    ],
+    [
+     "GET",
+     "Align/GetModel"
+    ],
+    [
+     "PUT",
+     "Align/Initiate/{stars}"
+    ],
+    [
+     "PUT",
+     "Align/AddPoint"
+    ],
+    [
+     "POST",
+     "Align/Store"
+    ],
+    [
+     "GET",
+     "Mode"
+    ],
+    [
+     "PUT",
+     "Mode/AltAz"
+    ],
+    [
+     "PUT",
+     "Mode/Equatorial"
+    ],
+    [
+     "GET",
+     "Hotspot"
+    ],
+    [
+     "GET",
+     "Hotspot/Status"
+    ],
+    [
+     "POST",
+     "Hotspot/On"
+    ],
+    [
+     "POST",
+     "Hotspot/Off"
+    ],
+    [
+     "PUT",
+     "Hotspot/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "GET",
+     "Wifi"
+    ],
+    [
+     "GET",
+     "Wifi/Scan"
+    ],
+    [
+     "PUT",
+     "Wifi/Connect/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "PUT",
+     "Wifi/FactoryReset"
+    ],
+    [
+     "PUT",
+     "Wifi/Disconnect"
+    ],
+    [
+     "PUT",
+     "Wifi/Power/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Power"
+    ],
+    [
+     "PUT",
+     "Wifi/Channel/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Channel"
+    ],
+    [
+     "GET",
+     "Voltage"
+    ],
+    [
+     "GET",
+     "AutoMeridianFlip"
+    ],
+    [
+     "POST",
+     "AutoMeridianFlip/On"
+    ],
+    [
+     "POST",
+     "AutoMeridianFlip/Off"
+    ],
+    [
+     "GET",
+     "UranusAggregateReport"
+    ],
+    [
+     "PUT",
+     "ResetAlignmentCoefficients"
+    ],
+    [
+     "PUT",
+     "MoveToPolar"
+    ],
+    [
+     "PUT",
+     "FactoryDefaults"
+    ],
+    [
+     "PUT",
+     "AddAlignPointEx/Ra/{RA}/Dec/{DEC}"
+    ],
+    [
+     "PUT",
+     "BuildAlgnmentModel"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ],
+    [
+     "GET",
+     "CustomLimits"
+    ]
+   ]
+  },
+  "NYX120": {
+   "examples": {
+    "Accelerometer": {
+     "accelerometer": false
+    },
+    "Active": {
+     "state": "ON"
+    },
+    "Align/GetModel": {
+     "alignmentModelPoints": [
+      {
+       "corrected": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       },
+       "pierSide": {
+        "point": "text"
+       },
+       "target": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       }
+      },
+      {
+       "corrected": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       },
+       "pierSide": {
+        "point": "text"
+       },
+       "target": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       }
+      }
+     ],
+     "cellestialPoleCorrectionAlt": 7,
+     "cellestialPoleCorrectionAz": 7,
+     "correctionDec": 7,
+     "correctionRA": 7,
+     "dfCor": 7,
+     "doCor": 7,
+     "pdCor": 7,
+     "tfCor": 7
+    },
+    "Altitude": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "AutoMeridianFlip": {
+     "volt": 12.1
+    },
+    "Azimuth": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Backlash/Dec": {
+     "axis": "text",
+     "value": 7
+    },
+    "Backlash/RA": {
+     "axis": "text",
+     "value": 7
+    },
+    "Channel/Info": {
+     "activeChannel": "text",
+     "channels": [
+      "text",
+      "text"
+     ]
+    },
+    "CustomLimits": {
+     "eastSteps": 7,
+     "westSteps": 7
+    },
+    "Date": {
+     "day": 7,
+     "month": 7,
+     "standardFormat": "12:34:56",
+     "year": 7
+    },
+    "Declination": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Elevation": {
+     "meters": 7
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "GuideRate": {
+     "rate": 1.25
+    },
+    "Home": {
+     "equatorial": {
+      "declination": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "rightAscension": {
+       "dh": {
+        "decimalHours": 5.5
+       },
+       "hms": {
+        "hour": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     },
+     "horizontal": {
+      "altitude": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "azimuth": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     }
+    },
+    "Hotspot": {
+     "password": "text",
+     "ssid": "text"
+    },
+    "Hotspot/Status": {
+     "status": {
+      "state": "ON"
+     }
+    },
+    "Latitude": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Leveller": {
+     "pitch": 1.25,
+     "roll": 1.25
+    },
+    "Limit/Elevation": {
+     "higher": 7,
+     "lower": 7
+    },
+    "Limit/Meridian": {
+     "eastMinutes": 7,
+     "westMinutes": 7
+    },
+    "Longitude": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Mode": {
+     "mode": "Equatorial"
+    },
+    "MoveSpeed": {
+     "moveSpeedDEC": {
+      "degreesPerSecond": 1.25
+     },
+     "moveSpeedRA": {
+      "degreesPerSecond": 1.25
+     }
+    },
+    "Park": {
+     "equatorial": {
+      "declination": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "rightAscension": {
+       "dh": {
+        "decimalHours": 5.5
+       },
+       "hms": {
+        "hour": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     },
+     "horizontal": {
+      "altitude": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "azimuth": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     }
+    },
+    "RightAscension": {
+     "dh": {
+      "decimalHours": 5.5
+     },
+     "hms": {
+      "hour": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "SiderealTime": {
+     "dh": {
+      "decimalHours": 5.5
+     },
+     "hms": {
+      "hour": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "SlewRate": {
+     "value": 1.25
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Time": {
+     "hour": 7,
+     "minute": 7,
+     "second": 7,
+     "standardFormat": "12:34:56"
+    },
+    "TrackingRate/DEC/Offset": {
+     "offset": 1.25
+    },
+    "TrackingRate/DEC/OffsetToArcSec": {
+     "offset": 1.25
+    },
+    "TrackingRate/RA/Offset": {
+     "offset": 1.25
+    },
+    "TrackingRate/RA/OffsetToArcSec": {
+     "offset": 1.25
+    },
+    "UTCOffset": {
+     "offset": "text",
+     "standardFormat": "12:34:56"
+    },
+    "UranusAggregateReport": {
+     "absolutePressure": {
+      "hPa": 1012.5
+     },
+     "altitude": {
+      "meters": 7
+     },
+     "barometricAltitude": {
+      "meters": 7
+     },
+     "cloudCoverage": {
+      "percentage": 30
+     },
+     "dateTime": "2026-12-18T21:00:00Z",
+     "dewPoint": {
+      "temperature": 8.5
+     },
+     "illuminance": {
+      "lux": 0.02
+     },
+     "isGpsFixed": false,
+     "latitude": {
+      "dd": {
+       "decimalDegree": 45.25
+      },
+      "dms": {
+       "degree": 7,
+       "minute": 7,
+       "second": 1.25,
+       "standardFormat": "12:34:56"
+      }
+     },
+     "longitude": {
+      "dd": {
+       "decimalDegree": 45.25
+      },
+      "dms": {
+       "degree": 7,
+       "minute": 7,
+       "second": 1.25,
+       "standardFormat": "12:34:56"
+      }
+     },
+     "nelm": {
+      "vMag": 5.9
+     },
+     "relativeHumidity": {
+      "percentage": 30
+     },
+     "relativePressure": {
+      "hPa": 1012.5
+     },
+     "skyQuality": {
+      "mpsas": 20.1
+     },
+     "skyTemperature": {
+      "temperature": 8.5
+     },
+     "temperature": {
+      "temperature": 8.5
+     },
+     "temperatureDifference": {
+      "temperature": 8.5
+     },
+     "totalSatellites": 7
+    },
+    "Voltage": {
+     "volt": 12.1
+    },
+    "Wifi": {
+     "connected": false,
+     "wifiInfo": {
+      "ip": "text",
+      "isSecure": false,
+      "signalStrength": 7,
+      "ssid": "text"
+     }
+    },
+    "Wifi/Channel": {
+     "channel": 7
+    },
+    "Wifi/Power": {
+     "power": 40
+    },
+    "Wifi/Scan": {
+     "networks": [
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      },
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      }
+     ]
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "GET",
+     "Channel/Info"
+    ],
+    [
+     "GET",
+     "RightAscension"
+    ],
+    [
+     "GET",
+     "Declination"
+    ],
+    [
+     "GET",
+     "Azimuth"
+    ],
+    [
+     "GET",
+     "Altitude"
+    ],
+    [
+     "GET",
+     "SiderealTime"
+    ],
+    [
+     "GET",
+     "Home"
+    ],
+    [
+     "POST",
+     "Home"
+    ],
+    [
+     "PUT",
+     "GoTo/Home"
+    ],
+    [
+     "GET",
+     "Park"
+    ],
+    [
+     "POST",
+     "Park"
+    ],
+    [
+     "PUT",
+     "GoTo/Park"
+    ],
+    [
+     "POST",
+     "UnPark"
+    ],
+    [
+     "GET",
+     "GuideRate"
+    ],
+    [
+     "PUT",
+     "GuideRate/{rate}"
+    ],
+    [
+     "PUT",
+     "Pulse/North/{value}"
+    ],
+    [
+     "PUT",
+     "Pulse/South/{value}"
+    ],
+    [
+     "PUT",
+     "Pulse/East/{value}"
+    ],
+    [
+     "PUT",
+     "Pulse/West/{value}"
+    ],
+    [
+     "PUT",
+     "Sync/{RA}/{DEC}"
+    ],
+    [
+     "GET",
+     "Elevation"
+    ],
+    [
+     "PUT",
+     "Elevation/{meters}"
+    ],
+    [
+     "PUT",
+     "GoTo/Alt/{ALT}/Az/{AZ}"
+    ],
+    [
+     "PUT",
+     "GoTo/Ra/{RA}/Dec/{DEC}"
+    ],
+    [
+     "GET",
+     "MoveSpeed"
+    ],
+    [
+     "POST",
+     "MoveSpeed/{degreesPerSecond}"
+    ],
+    [
+     "POST",
+     "MoveSpeed/RA/{degreesPerSecond}"
+    ],
+    [
+     "POST",
+     "MoveSpeed/DEC/{degreesPerSecond}"
+    ],
+    [
+     "PUT",
+     "Move/North"
+    ],
+    [
+     "PUT",
+     "Move/South"
+    ],
+    [
+     "PUT",
+     "Move/East"
+    ],
+    [
+     "PUT",
+     "Move/West"
+    ],
+    [
+     "PUT",
+     "Move/Spiral"
+    ],
+    [
+     "PUT",
+     "Halt"
+    ],
+    [
+     "PUT",
+     "Halt/East"
+    ],
+    [
+     "PUT",
+     "Halt/West"
+    ],
+    [
+     "PUT",
+     "Halt/North"
+    ],
+    [
+     "PUT",
+     "Halt/South"
+    ],
+    [
+     "POST",
+     "Tracking/Sidereal"
+    ],
+    [
+     "POST",
+     "Tracking/Lunar"
+    ],
+    [
+     "POST",
+     "Tracking/Solar"
+    ],
+    [
+     "POST",
+     "Tracking/King"
+    ],
+    [
+     "POST",
+     "Tracking/On"
+    ],
+    [
+     "POST",
+     "Tracking/Off"
+    ],
+    [
+     "POST",
+     "Buzzer/On"
+    ],
+    [
+     "POST",
+     "Buzzer/Off"
+    ],
+    [
+     "POST",
+     "RefractionCompensation/On"
+    ],
+    [
+     "PUT",
+     "TrackingRate/Offset/DEC/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/DEC/Offset"
+    ],
+    [
+     "PUT",
+     "TrackingRate/RA/Offset/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/RA/Offset"
+    ],
+    [
+     "PUT",
+     "TrackingRate/OffsetToArcSec/DEC/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/DEC/OffsetToArcSec"
+    ],
+    [
+     "PUT",
+     "TrackingRate/RA/OffsetToArcSec/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/RA/OffsetToArcSec"
+    ],
+    [
+     "POST",
+     "RefractionCompensation/Off"
+    ],
+    [
+     "GET",
+     "Date"
+    ],
+    [
+     "POST",
+     "Date/{month}/{day}/{year}"
+    ],
+    [
+     "GET",
+     "Time"
+    ],
+    [
+     "POST",
+     "Time/{hour}/{minute}/{second}"
+    ],
+    [
+     "GET",
+     "UTCOffset"
+    ],
+    [
+     "POST",
+     "UTCOffset/{offset}"
+    ],
+    [
+     "GET",
+     "Latitude"
+    ],
+    [
+     "POST",
+     "Latitude/{lat}"
+    ],
+    [
+     "GET",
+     "Longitude"
+    ],
+    [
+     "POST",
+     "Longitude/{lon}"
+    ],
+    [
+     "PUT",
+     "SwapPier"
+    ],
+    [
+     "GET",
+     "SlewRate"
+    ],
+    [
+     "PUT",
+     "SlewRate/{rate}"
+    ],
+    [
+     "GET",
+     "Limit/Meridian"
+    ],
+    [
+     "PUT",
+     "Limit/Meridian/East/{east}/West/{west}"
+    ],
+    [
+     "PUT",
+     "Limits/Set"
+    ],
+    [
+     "PUT",
+     "Limits/Clear"
+    ],
+    [
+     "GET",
+     "Limit/Elevation"
+    ],
+    [
+     "PUT",
+     "Limit/Elevation/Lower/{lower}/Higher/{higher}"
+    ],
+    [
+     "GET",
+     "Backlash/Dec"
+    ],
+    [
+     "PUT",
+     "Backlash/Dec/{value}"
+    ],
+    [
+     "GET",
+     "Backlash/RA"
+    ],
+    [
+     "PUT",
+     "Backlash/RA/{value}"
+    ],
+    [
+     "GET",
+     "Leveller"
+    ],
+    [
+     "PUT",
+     "Leveller/Reset"
+    ],
+    [
+     "PUT",
+     "Leveller/On"
+    ],
+    [
+     "PUT",
+     "Leveller/Off"
+    ],
+    [
+     "GET",
+     "Accelerometer"
+    ],
+    [
+     "GET",
+     "Align/GetModel"
+    ],
+    [
+     "PUT",
+     "Align/Initiate/{stars}"
+    ],
+    [
+     "PUT",
+     "Align/AddPoint"
+    ],
+    [
+     "POST",
+     "Align/Store"
+    ],
+    [
+     "GET",
+     "Mode"
+    ],
+    [
+     "PUT",
+     "Mode/AltAz"
+    ],
+    [
+     "PUT",
+     "Mode/Equatorial"
+    ],
+    [
+     "GET",
+     "Hotspot"
+    ],
+    [
+     "GET",
+     "Hotspot/Status"
+    ],
+    [
+     "POST",
+     "Hotspot/On"
+    ],
+    [
+     "POST",
+     "Hotspot/Off"
+    ],
+    [
+     "PUT",
+     "Hotspot/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "GET",
+     "Wifi"
+    ],
+    [
+     "GET",
+     "Wifi/Scan"
+    ],
+    [
+     "PUT",
+     "Wifi/Connect/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "PUT",
+     "Wifi/FactoryReset"
+    ],
+    [
+     "PUT",
+     "Wifi/Disconnect"
+    ],
+    [
+     "PUT",
+     "Wifi/Power/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Power"
+    ],
+    [
+     "PUT",
+     "Wifi/Channel/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Channel"
+    ],
+    [
+     "GET",
+     "Voltage"
+    ],
+    [
+     "GET",
+     "AutoMeridianFlip"
+    ],
+    [
+     "POST",
+     "AutoMeridianFlip/On"
+    ],
+    [
+     "POST",
+     "AutoMeridianFlip/Off"
+    ],
+    [
+     "GET",
+     "UranusAggregateReport"
+    ],
+    [
+     "PUT",
+     "ResetAlignmentCoefficients"
+    ],
+    [
+     "PUT",
+     "MoveToPolar"
+    ],
+    [
+     "PUT",
+     "FactoryDefaults"
+    ],
+    [
+     "PUT",
+     "AddAlignPointEx/Ra/{RA}/Dec/{DEC}"
+    ],
+    [
+     "PUT",
+     "BuildAlgnmentModel"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ],
+    [
+     "GET",
+     "CustomLimits"
+    ]
+   ]
+  },
+  "NYX88": {
+   "examples": {
+    "Accelerometer": {
+     "accelerometer": false
+    },
+    "Active": {
+     "state": "ON"
+    },
+    "Align/GetModel": {
+     "alignmentModelPoints": [
+      {
+       "corrected": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       },
+       "pierSide": {
+        "point": "text"
+       },
+       "target": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       }
+      },
+      {
+       "corrected": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       },
+       "pierSide": {
+        "point": "text"
+       },
+       "target": {
+        "declination": {
+         "dd": {
+          "decimalDegree": 45.25
+         },
+         "dms": {
+          "degree": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        },
+        "rightAscension": {
+         "dh": {
+          "decimalHours": 5.5
+         },
+         "hms": {
+          "hour": 7,
+          "minute": 7,
+          "second": 1.25,
+          "standardFormat": "12:34:56"
+         }
+        }
+       }
+      }
+     ],
+     "cellestialPoleCorrectionAlt": 7,
+     "cellestialPoleCorrectionAz": 7,
+     "correctionDec": 7,
+     "correctionRA": 7,
+     "dfCor": 7,
+     "doCor": 7,
+     "pdCor": 7,
+     "tfCor": 7
+    },
+    "Altitude": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "AutoMeridianFlip": {
+     "volt": 12.1
+    },
+    "Azimuth": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Backlash/Dec": {
+     "axis": "text",
+     "value": 7
+    },
+    "Backlash/RA": {
+     "axis": "text",
+     "value": 7
+    },
+    "Channel/Info": {
+     "activeChannel": "text",
+     "channels": [
+      "text",
+      "text"
+     ]
+    },
+    "CustomLimits": {
+     "eastSteps": 7,
+     "westSteps": 7
+    },
+    "Date": {
+     "day": 7,
+     "month": 7,
+     "standardFormat": "12:34:56",
+     "year": 7
+    },
+    "Declination": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Elevation": {
+     "meters": 7
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "GuideRate": {
+     "rate": 1.25
+    },
+    "Home": {
+     "equatorial": {
+      "declination": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "rightAscension": {
+       "dh": {
+        "decimalHours": 5.5
+       },
+       "hms": {
+        "hour": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     },
+     "horizontal": {
+      "altitude": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "azimuth": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     }
+    },
+    "Hotspot": {
+     "password": "text",
+     "ssid": "text"
+    },
+    "Hotspot/Status": {
+     "status": {
+      "state": "ON"
+     }
+    },
+    "Latitude": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Leveller": {
+     "pitch": 1.25,
+     "roll": 1.25
+    },
+    "Limit/Elevation": {
+     "higher": 7,
+     "lower": 7
+    },
+    "Limit/Meridian": {
+     "eastMinutes": 7,
+     "westMinutes": 7
+    },
+    "Longitude": {
+     "dd": {
+      "decimalDegree": 45.25
+     },
+     "dms": {
+      "degree": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "Mode": {
+     "mode": "Equatorial"
+    },
+    "MoveSpeed": {
+     "moveSpeedDEC": {
+      "degreesPerSecond": 1.25
+     },
+     "moveSpeedRA": {
+      "degreesPerSecond": 1.25
+     }
+    },
+    "Park": {
+     "equatorial": {
+      "declination": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "rightAscension": {
+       "dh": {
+        "decimalHours": 5.5
+       },
+       "hms": {
+        "hour": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     },
+     "horizontal": {
+      "altitude": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      },
+      "azimuth": {
+       "dd": {
+        "decimalDegree": 45.25
+       },
+       "dms": {
+        "degree": 7,
+        "minute": 7,
+        "second": 1.25,
+        "standardFormat": "12:34:56"
+       }
+      }
+     }
+    },
+    "RightAscension": {
+     "dh": {
+      "decimalHours": 5.5
+     },
+     "hms": {
+      "hour": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "SiderealTime": {
+     "dh": {
+      "decimalHours": 5.5
+     },
+     "hms": {
+      "hour": 7,
+      "minute": 7,
+      "second": 1.25,
+      "standardFormat": "12:34:56"
+     }
+    },
+    "SlewRate": {
+     "value": 1.25
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Time": {
+     "hour": 7,
+     "minute": 7,
+     "second": 7,
+     "standardFormat": "12:34:56"
+    },
+    "TrackingRate/DEC/Offset": {
+     "offset": 1.25
+    },
+    "TrackingRate/DEC/OffsetToArcSec": {
+     "offset": 1.25
+    },
+    "TrackingRate/RA/Offset": {
+     "offset": 1.25
+    },
+    "TrackingRate/RA/OffsetToArcSec": {
+     "offset": 1.25
+    },
+    "UTCOffset": {
+     "offset": "text",
+     "standardFormat": "12:34:56"
+    },
+    "UranusAggregateReport": {
+     "absolutePressure": {
+      "hPa": 1012.5
+     },
+     "altitude": {
+      "meters": 7
+     },
+     "barometricAltitude": {
+      "meters": 7
+     },
+     "cloudCoverage": {
+      "percentage": 30
+     },
+     "dateTime": "2026-12-18T21:00:00Z",
+     "dewPoint": {
+      "temperature": 8.5
+     },
+     "illuminance": {
+      "lux": 0.02
+     },
+     "isGpsFixed": false,
+     "latitude": {
+      "dd": {
+       "decimalDegree": 45.25
+      },
+      "dms": {
+       "degree": 7,
+       "minute": 7,
+       "second": 1.25,
+       "standardFormat": "12:34:56"
+      }
+     },
+     "longitude": {
+      "dd": {
+       "decimalDegree": 45.25
+      },
+      "dms": {
+       "degree": 7,
+       "minute": 7,
+       "second": 1.25,
+       "standardFormat": "12:34:56"
+      }
+     },
+     "nelm": {
+      "vMag": 5.9
+     },
+     "relativeHumidity": {
+      "percentage": 30
+     },
+     "relativePressure": {
+      "hPa": 1012.5
+     },
+     "skyQuality": {
+      "mpsas": 20.1
+     },
+     "skyTemperature": {
+      "temperature": 8.5
+     },
+     "temperature": {
+      "temperature": 8.5
+     },
+     "temperatureDifference": {
+      "temperature": 8.5
+     },
+     "totalSatellites": 7
+    },
+    "Voltage": {
+     "volt": 12.1
+    },
+    "Wifi": {
+     "connected": false,
+     "wifiInfo": {
+      "ip": "text",
+      "isSecure": false,
+      "signalStrength": 7,
+      "ssid": "text"
+     }
+    },
+    "Wifi/Channel": {
+     "channel": 7
+    },
+    "Wifi/Power": {
+     "power": 40
+    },
+    "Wifi/Scan": {
+     "networks": [
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      },
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      }
+     ]
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "GET",
+     "Channel/Info"
+    ],
+    [
+     "GET",
+     "RightAscension"
+    ],
+    [
+     "GET",
+     "Declination"
+    ],
+    [
+     "GET",
+     "Azimuth"
+    ],
+    [
+     "GET",
+     "Altitude"
+    ],
+    [
+     "GET",
+     "SiderealTime"
+    ],
+    [
+     "GET",
+     "Home"
+    ],
+    [
+     "POST",
+     "Home"
+    ],
+    [
+     "PUT",
+     "GoTo/Home"
+    ],
+    [
+     "GET",
+     "Park"
+    ],
+    [
+     "POST",
+     "Park"
+    ],
+    [
+     "PUT",
+     "GoTo/Park"
+    ],
+    [
+     "POST",
+     "UnPark"
+    ],
+    [
+     "GET",
+     "GuideRate"
+    ],
+    [
+     "PUT",
+     "GuideRate/{rate}"
+    ],
+    [
+     "PUT",
+     "Pulse/North/{value}"
+    ],
+    [
+     "PUT",
+     "Pulse/South/{value}"
+    ],
+    [
+     "PUT",
+     "Pulse/East/{value}"
+    ],
+    [
+     "PUT",
+     "Pulse/West/{value}"
+    ],
+    [
+     "PUT",
+     "Sync/{RA}/{DEC}"
+    ],
+    [
+     "GET",
+     "Elevation"
+    ],
+    [
+     "PUT",
+     "Elevation/{meters}"
+    ],
+    [
+     "PUT",
+     "GoTo/Alt/{ALT}/Az/{AZ}"
+    ],
+    [
+     "PUT",
+     "GoTo/Ra/{RA}/Dec/{DEC}"
+    ],
+    [
+     "GET",
+     "MoveSpeed"
+    ],
+    [
+     "POST",
+     "MoveSpeed/{degreesPerSecond}"
+    ],
+    [
+     "POST",
+     "MoveSpeed/RA/{degreesPerSecond}"
+    ],
+    [
+     "POST",
+     "MoveSpeed/DEC/{degreesPerSecond}"
+    ],
+    [
+     "PUT",
+     "Move/North"
+    ],
+    [
+     "PUT",
+     "Move/South"
+    ],
+    [
+     "PUT",
+     "Move/East"
+    ],
+    [
+     "PUT",
+     "Move/West"
+    ],
+    [
+     "PUT",
+     "Move/Spiral"
+    ],
+    [
+     "PUT",
+     "Halt"
+    ],
+    [
+     "PUT",
+     "Halt/East"
+    ],
+    [
+     "PUT",
+     "Halt/West"
+    ],
+    [
+     "PUT",
+     "Halt/North"
+    ],
+    [
+     "PUT",
+     "Halt/South"
+    ],
+    [
+     "POST",
+     "Tracking/Sidereal"
+    ],
+    [
+     "POST",
+     "Tracking/Lunar"
+    ],
+    [
+     "POST",
+     "Tracking/Solar"
+    ],
+    [
+     "POST",
+     "Tracking/King"
+    ],
+    [
+     "POST",
+     "Tracking/On"
+    ],
+    [
+     "POST",
+     "Tracking/Off"
+    ],
+    [
+     "POST",
+     "Buzzer/On"
+    ],
+    [
+     "POST",
+     "Buzzer/Off"
+    ],
+    [
+     "POST",
+     "RefractionCompensation/On"
+    ],
+    [
+     "PUT",
+     "TrackingRate/Offset/DEC/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/DEC/Offset"
+    ],
+    [
+     "PUT",
+     "TrackingRate/RA/Offset/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/RA/Offset"
+    ],
+    [
+     "PUT",
+     "TrackingRate/OffsetToArcSec/DEC/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/DEC/OffsetToArcSec"
+    ],
+    [
+     "PUT",
+     "TrackingRate/RA/OffsetToArcSec/{value}"
+    ],
+    [
+     "GET",
+     "TrackingRate/RA/OffsetToArcSec"
+    ],
+    [
+     "POST",
+     "RefractionCompensation/Off"
+    ],
+    [
+     "GET",
+     "Date"
+    ],
+    [
+     "POST",
+     "Date/{month}/{day}/{year}"
+    ],
+    [
+     "GET",
+     "Time"
+    ],
+    [
+     "POST",
+     "Time/{hour}/{minute}/{second}"
+    ],
+    [
+     "GET",
+     "UTCOffset"
+    ],
+    [
+     "POST",
+     "UTCOffset/{offset}"
+    ],
+    [
+     "GET",
+     "Latitude"
+    ],
+    [
+     "POST",
+     "Latitude/{lat}"
+    ],
+    [
+     "GET",
+     "Longitude"
+    ],
+    [
+     "POST",
+     "Longitude/{lon}"
+    ],
+    [
+     "PUT",
+     "SwapPier"
+    ],
+    [
+     "GET",
+     "SlewRate"
+    ],
+    [
+     "PUT",
+     "SlewRate/{rate}"
+    ],
+    [
+     "GET",
+     "Limit/Meridian"
+    ],
+    [
+     "PUT",
+     "Limit/Meridian/East/{east}/West/{west}"
+    ],
+    [
+     "PUT",
+     "Limits/Set"
+    ],
+    [
+     "PUT",
+     "Limits/Clear"
+    ],
+    [
+     "GET",
+     "Limit/Elevation"
+    ],
+    [
+     "PUT",
+     "Limit/Elevation/Lower/{lower}/Higher/{higher}"
+    ],
+    [
+     "GET",
+     "Backlash/Dec"
+    ],
+    [
+     "PUT",
+     "Backlash/Dec/{value}"
+    ],
+    [
+     "GET",
+     "Backlash/RA"
+    ],
+    [
+     "PUT",
+     "Backlash/RA/{value}"
+    ],
+    [
+     "GET",
+     "Leveller"
+    ],
+    [
+     "PUT",
+     "Leveller/Reset"
+    ],
+    [
+     "PUT",
+     "Leveller/On"
+    ],
+    [
+     "PUT",
+     "Leveller/Off"
+    ],
+    [
+     "GET",
+     "Accelerometer"
+    ],
+    [
+     "GET",
+     "Align/GetModel"
+    ],
+    [
+     "PUT",
+     "Align/Initiate/{stars}"
+    ],
+    [
+     "PUT",
+     "Align/AddPoint"
+    ],
+    [
+     "POST",
+     "Align/Store"
+    ],
+    [
+     "GET",
+     "Mode"
+    ],
+    [
+     "PUT",
+     "Mode/AltAz"
+    ],
+    [
+     "PUT",
+     "Mode/Equatorial"
+    ],
+    [
+     "GET",
+     "Hotspot"
+    ],
+    [
+     "GET",
+     "Hotspot/Status"
+    ],
+    [
+     "POST",
+     "Hotspot/On"
+    ],
+    [
+     "POST",
+     "Hotspot/Off"
+    ],
+    [
+     "PUT",
+     "Hotspot/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "GET",
+     "Wifi"
+    ],
+    [
+     "GET",
+     "Wifi/Scan"
+    ],
+    [
+     "PUT",
+     "Wifi/Connect/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "PUT",
+     "Wifi/FactoryReset"
+    ],
+    [
+     "PUT",
+     "Wifi/Disconnect"
+    ],
+    [
+     "PUT",
+     "Wifi/Power/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Power"
+    ],
+    [
+     "PUT",
+     "Wifi/Channel/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Channel"
+    ],
+    [
+     "GET",
+     "Voltage"
+    ],
+    [
+     "GET",
+     "AutoMeridianFlip"
+    ],
+    [
+     "POST",
+     "AutoMeridianFlip/On"
+    ],
+    [
+     "POST",
+     "AutoMeridianFlip/Off"
+    ],
+    [
+     "GET",
+     "UranusAggregateReport"
+    ],
+    [
+     "PUT",
+     "ResetAlignmentCoefficients"
+    ],
+    [
+     "PUT",
+     "MoveToPolar"
+    ],
+    [
+     "PUT",
+     "FactoryDefaults"
+    ],
+    [
+     "PUT",
+     "AddAlignPointEx/Ra/{RA}/Dec/{DEC}"
+    ],
+    [
+     "PUT",
+     "BuildAlgnmentModel"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ],
+    [
+     "GET",
+     "CustomLimits"
+    ]
+   ]
+  },
+  "PPB": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Dew/Auto": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Dew/Auto/Aggressiveness": {
+     "level": 50
+    },
+    "Dew/Hub/Status": {
+     "hub": [
+      {
+       "current": {
+        "isOverCurrent": false,
+        "value": 1.25
+       },
+       "port": {
+        "number": 1,
+        "power": 40
+       }
+      },
+      {
+       "current": {
+        "isOverCurrent": false,
+        "value": 1.25
+       },
+       "port": {
+        "number": 2,
+        "power": 40
+       }
+      }
+     ]
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Power/DSLR": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Power/Hub/Status": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Report": {
+     "ampsPerHour": 1.25,
+     "averageAmps": 1.25,
+     "current": 1.25,
+     "dewHubStatus": {
+      "hub": [
+       {
+        "current": {
+         "isOverCurrent": false,
+         "value": 1.25
+        },
+        "port": {
+         "number": 1,
+         "power": 40
+        }
+       },
+       {
+        "current": {
+         "isOverCurrent": false,
+         "value": 1.25
+        },
+        "port": {
+         "number": 2,
+         "power": 40
+        }
+       }
+      ]
+     },
+     "dewPoint": 3.4,
+     "humidity": 70,
+     "isOverCurrent": false,
+     "power": 40,
+     "powerHubStatus": {
+      "state": "ON"
+     },
+     "powerVariablePortStatus": {
+      "state": "ON"
+     },
+     "ppbA_DualUSB2Status": {
+      "state": "ON"
+     },
+     "quadCurrent": 1.25,
+     "temperature": 8.5,
+     "upTime": "2.03:04:05.0000000",
+     "voltage": 12,
+     "wattPerHour": 1.25
+    },
+    "Report/Environment": {
+     "dewPoint": 3.4,
+     "humidity": 70,
+     "temperature": 8.5
+    },
+    "Report/Power": {
+     "current": 1.25,
+     "power": 40,
+     "voltage": 12
+    },
+    "Report/PowerConsumption": {
+     "ampsPerHour": 1.25,
+     "averageAmps": 1.25,
+     "wattPerHour": 1.25
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "GET",
+     "Power/Hub/Status"
+    ],
+    [
+     "PUT",
+     "Power/Hub/On"
+    ],
+    [
+     "PUT",
+     "Power/Hub/Off"
+    ],
+    [
+     "GET",
+     "Power/DSLR"
+    ],
+    [
+     "PUT",
+     "Power/DSLR/On"
+    ],
+    [
+     "PUT",
+     "Power/DSLR/Off"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/On/Max"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/{dewPower}"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/Off"
+    ],
+    [
+     "GET",
+     "Dew/Auto"
+    ],
+    [
+     "POST",
+     "Dew/Auto/On"
+    ],
+    [
+     "POST",
+     "Dew/Auto/Off"
+    ],
+    [
+     "GET",
+     "Dew/Auto/Aggressiveness"
+    ],
+    [
+     "POST",
+     "Dew/Auto/Aggressiveness/{level}"
+    ],
+    [
+     "GET",
+     "Dew/Hub/Status"
+    ],
+    [
+     "POST",
+     "Led/On"
+    ],
+    [
+     "POST",
+     "Led/Off"
+    ],
+    [
+     "GET",
+     "Report/Power"
+    ],
+    [
+     "GET",
+     "Report/PowerConsumption"
+    ],
+    [
+     "GET",
+     "Report/Environment"
+    ],
+    [
+     "GET",
+     "Report"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "PPBAdvance": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Dew/Auto": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Dew/Auto/Aggressiveness": {
+     "level": 50
+    },
+    "Dew/Hub/Bootstrap": {
+     "state": {
+      "state": "ON"
+     }
+    },
+    "Dew/Hub/Status": {
+     "hub": [
+      {
+       "current": {
+        "isOverCurrent": false,
+        "value": 1.25
+       },
+       "port": {
+        "number": 1,
+        "power": 40
+       }
+      },
+      {
+       "current": {
+        "isOverCurrent": false,
+        "value": 1.25
+       },
+       "port": {
+        "number": 2,
+        "power": 40
+       }
+      }
+     ]
+    },
+    "DualUSB2/Status": {
+     "state": "ON"
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Humidity/Offset": {
+     "value": 1.25
+    },
+    "Power/Hub/Bootstrap": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Power/Hub/Status": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Power/Variable": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Power/Variable/Bootstrap": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Report": {
+     "ampsPerHour": 1.25,
+     "averageAmps": 1.25,
+     "current": 1.25,
+     "dewHubStatus": {
+      "hub": [
+       {
+        "current": {
+         "isOverCurrent": false,
+         "value": 1.25
+        },
+        "port": {
+         "number": 1,
+         "power": 40
+        }
+       },
+       {
+        "current": {
+         "isOverCurrent": false,
+         "value": 1.25
+        },
+        "port": {
+         "number": 2,
+         "power": 40
+        }
+       }
+      ]
+     },
+     "dewPoint": 3.4,
+     "humidity": 70,
+     "isOverCurrent": false,
+     "power": 40,
+     "powerHubStatus": {
+      "state": "ON"
+     },
+     "powerVariablePortStatus": {
+      "state": "ON"
+     },
+     "ppbA_DualUSB2Status": {
+      "state": "ON"
+     },
+     "quadCurrent": 1.25,
+     "temperature": 8.5,
+     "upTime": "2.03:04:05.0000000",
+     "voltage": 12,
+     "wattPerHour": 1.25
+    },
+    "Report/Environment": {
+     "dewPoint": 3.4,
+     "humidity": 70,
+     "temperature": 8.5
+    },
+    "Report/Power": {
+     "current": 1.25,
+     "power": 40,
+     "voltage": 12
+    },
+    "Report/PowerConsumption": {
+     "ampsPerHour": 1.25,
+     "averageAmps": 1.25,
+     "wattPerHour": 1.25
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Temperature/Offset": {
+     "value": 1.25
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "Recycle"
+    ],
+    [
+     "GET",
+     "Power/Hub/Bootstrap"
+    ],
+    [
+     "POST",
+     "Power/Hub/Bootstrap/On"
+    ],
+    [
+     "POST",
+     "Power/Hub/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "Power/Variable/Bootstrap"
+    ],
+    [
+     "POST",
+     "Power/Variable/Bootstrap/On"
+    ],
+    [
+     "POST",
+     "Power/Variable/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "Power/Hub/Status"
+    ],
+    [
+     "PUT",
+     "Power/Hub/On"
+    ],
+    [
+     "PUT",
+     "Power/Hub/Off"
+    ],
+    [
+     "GET",
+     "DualUSB2/Status"
+    ],
+    [
+     "PUT",
+     "DualUSB2/On"
+    ],
+    [
+     "PUT",
+     "DualUSB2/Off"
+    ],
+    [
+     "GET",
+     "Power/Variable"
+    ],
+    [
+     "PUT",
+     "Power/Variable/On"
+    ],
+    [
+     "PUT",
+     "Power/Variable/Off"
+    ],
+    [
+     "POST",
+     "Power/Variable/{voltage}"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/On/Max"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/{dewPower}"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/Off"
+    ],
+    [
+     "GET",
+     "Dew/Auto"
+    ],
+    [
+     "POST",
+     "Dew/Auto/On"
+    ],
+    [
+     "POST",
+     "Dew/Auto/Off"
+    ],
+    [
+     "GET",
+     "Dew/Auto/Aggressiveness"
+    ],
+    [
+     "POST",
+     "Dew/Auto/Aggressiveness/{level}"
+    ],
+    [
+     "GET",
+     "Dew/Hub/Status"
+    ],
+    [
+     "POST",
+     "Led/On"
+    ],
+    [
+     "POST",
+     "Led/Off"
+    ],
+    [
+     "GET",
+     "Report/Power"
+    ],
+    [
+     "GET",
+     "Report/PowerConsumption"
+    ],
+    [
+     "GET",
+     "Report/Environment"
+    ],
+    [
+     "GET",
+     "Report"
+    ],
+    [
+     "GET",
+     "Temperature/Offset"
+    ],
+    [
+     "PUT",
+     "Temperature/Offset/{value}"
+    ],
+    [
+     "GET",
+     "Humidity/Offset"
+    ],
+    [
+     "PUT",
+     "Humidity/Offset/{value}"
+    ],
+    [
+     "GET",
+     "Dew/Hub/Bootstrap"
+    ],
+    [
+     "POST",
+     "Dew/Hub/Bootstrap/On"
+    ],
+    [
+     "POST",
+     "Dew/Hub/Bootstrap/Off"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "PPBAdvanceV3": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Adjustable/Buck": {
+     "bootStrap": {
+      "state": "ON"
+     },
+     "state": {
+      "state": "ON"
+     },
+     "type": "text",
+     "voltage": 12
+    },
+    "Channel/Info": {
+     "activeChannel": "text",
+     "channels": [
+      "text",
+      "text"
+     ]
+    },
+    "Dew/Hub/Status": {
+     "aggressiveness": {
+      "level": 50
+     },
+     "hub": [
+      {
+       "autoDew": {
+        "state": "ON"
+       },
+       "autoDewAggressiveness": 7,
+       "name": "text",
+       "portNumber": 1,
+       "power": 40
+      },
+      {
+       "autoDew": {
+        "state": "ON"
+       },
+       "autoDewAggressiveness": 7,
+       "name": "text",
+       "portNumber": 2,
+       "power": 40
+      }
+     ]
+    },
+    "Environment/Temperature": {
+     "temperature": 8.5
+    },
+    "Environment/Temperature/Compensation": {
+     "enabled": {
+      "state": "ON"
+     },
+     "moveSteps": 7,
+     "temperatureThreshold": {
+      "temperature": 8.5
+     }
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Hotspot": {
+     "password": "text",
+     "ssid": "text"
+    },
+    "Hotspot/Status": {
+     "status": {
+      "state": "ON"
+     }
+    },
+    "Humidity/Offset": {
+     "value": 1.25
+    },
+    "Led": {
+     "state": "ON"
+    },
+    "Motor/Current": {
+     "current": 7
+    },
+    "Motor/Direction": {
+     "clockwise": false
+    },
+    "Motor/HoldTorque": {
+     "on": false
+    },
+    "Motor/Limits": {
+     "enabled": false,
+     "maximum": 7,
+     "minimum": 7
+    },
+    "Motor/Microstep": {
+     "ratio": 7
+    },
+    "Motor/Move/Status": {
+     "isMoving": false
+    },
+    "Motor/Position": {
+     "steps": 25000
+    },
+    "Motor/Speed": {
+     "speed": 7
+    },
+    "PWM/Hub/Status": {
+     "hub": [
+      {
+       "bootStrap": {
+        "state": "ON"
+       },
+       "current": 1.25,
+       "isOverCurrent": false,
+       "level": 50,
+       "name": "text",
+       "portNumber": 1
+      },
+      {
+       "bootStrap": {
+        "state": "ON"
+       },
+       "current": 1.25,
+       "isOverCurrent": false,
+       "level": 50,
+       "name": "text",
+       "portNumber": 2
+      }
+     ]
+    },
+    "Report": {
+     "ampsPerHour": 1.25,
+     "averageAmps": 1.25,
+     "buck": {
+      "bootStrap": {
+       "state": "ON"
+      },
+      "state": {
+       "state": "ON"
+      },
+      "type": "text",
+      "voltage": 12
+     },
+     "current": 1.25,
+     "dewHubStatus": {
+      "aggressiveness": {
+       "level": 50
+      },
+      "hub": [
+       {
+        "autoDew": {
+         "state": "ON"
+        },
+        "autoDewAggressiveness": 7,
+        "name": "text",
+        "portNumber": 1,
+        "power": 40
+       },
+       {
+        "autoDew": {
+         "state": "ON"
+        },
+        "autoDewAggressiveness": 7,
+        "name": "text",
+        "portNumber": 2,
+        "power": 40
+       }
+      ]
+     },
+     "dewPoint": 3.4,
+     "hasExternalSensor": false,
+     "humidity": 70,
+     "microstepRatio": {
+      "ratio": 7
+     },
+     "motorBacklash": {
+      "steps": 25000
+     },
+     "motorCurrent": {
+      "current": 7
+     },
+     "motorDirection": {
+      "clockwise": false
+     },
+     "motorHoldTorque": {
+      "on": false
+     },
+     "motorMoveStatus": {
+      "isMoving": false
+     },
+     "motorPosition": {
+      "steps": 25000
+     },
+     "power": 40,
+     "pwmHubStatus": {
+      "hub": [
+       {
+        "bootStrap": {
+         "state": "ON"
+        },
+        "current": 1.25,
+        "isOverCurrent": false,
+        "level": 50,
+        "name": "text",
+        "portNumber": 1
+       },
+       {
+        "bootStrap": {
+         "state": "ON"
+        },
+        "current": 1.25,
+        "isOverCurrent": false,
+        "level": 50,
+        "name": "text",
+        "portNumber": 2
+       }
+      ]
+     },
+     "temperature": 8.5,
+     "upTime": "2.03:04:05.0000000",
+     "usbHubStatus": {
+      "hub": [
+       {
+        "bootStrap": {
+         "state": "ON"
+        },
+        "name": "text",
+        "portNumber": 1,
+        "switch": {
+         "state": "ON"
+        }
+       },
+       {
+        "bootStrap": {
+         "state": "ON"
+        },
+        "name": "text",
+        "portNumber": 2,
+        "switch": {
+         "state": "ON"
+        }
+       }
+      ]
+     },
+     "voltage": 12,
+     "wattPerHour": 1.25
+    },
+    "Report/Environment": {
+     "dewPoint": 3.4,
+     "humidity": 70,
+     "temperature": 8.5
+    },
+    "Report/Power": {
+     "current": 1.25,
+     "power": 40,
+     "voltage": 12
+    },
+    "Report/PowerConsumption": {
+     "ampsPerHour": 1.25,
+     "averageAmps": 1.25,
+     "wattPerHour": 1.25
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Temperature/Offset": {
+     "value": 1.25
+    },
+    "USB/Hub/Status": {
+     "hub": [
+      {
+       "bootStrap": {
+        "state": "ON"
+       },
+       "name": "text",
+       "portNumber": 1,
+       "switch": {
+        "state": "ON"
+       }
+      },
+      {
+       "bootStrap": {
+        "state": "ON"
+       },
+       "name": "text",
+       "portNumber": 2,
+       "switch": {
+        "state": "ON"
+       }
+      }
+     ]
+    },
+    "Wifi": {
+     "connected": false,
+     "wifiInfo": {
+      "ip": "text",
+      "isSecure": false,
+      "signalStrength": 7,
+      "ssid": "text"
+     }
+    },
+    "Wifi/Channel": {
+     "channel": 7
+    },
+    "Wifi/Scan": {
+     "networks": [
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      },
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      }
+     ]
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "GET",
+     "Channel/Info"
+    ],
+    [
+     "PUT",
+     "Recycle"
+    ],
+    [
+     "GET",
+     "PWM/Hub/Status"
+    ],
+    [
+     "PUT",
+     "PWM/{portNumber}/{level}"
+    ],
+    [
+     "PUT",
+     "PWM/{portNumber}/On"
+    ],
+    [
+     "PUT",
+     "PWM/{portNumber}/Off"
+    ],
+    [
+     "PUT",
+     "PWM/{portNumber}/Name/{name}"
+    ],
+    [
+     "PUT",
+     "PWM/{portNumber}/Bootstrap/On"
+    ],
+    [
+     "PUT",
+     "PWM/{portNumber}/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "Dew/Hub/Status"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/On/Max"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/{dewPower}"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/Off"
+    ],
+    [
+     "PUT",
+     "SaveDewLevels"
+    ],
+    [
+     "PUT",
+     "Dew/Auto/{portNumber}/On"
+    ],
+    [
+     "PUT",
+     "Dew/Auto/{portNumber}/Off"
+    ],
+    [
+     "POST",
+     "Dew/Auto/{aggressiveness}"
+    ],
+    [
+     "POST",
+     "Dew/Auto/AggressivenessPerPort/{portNumber}/{aggressiveness}"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/Name/{name}"
+    ],
+    [
+     "GET",
+     "USB/Hub/Status"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/On"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/Off"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/Name/{name}"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/Bootstrap/On"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "Adjustable/Buck"
+    ],
+    [
+     "PUT",
+     "Adjustable/Buck/On"
+    ],
+    [
+     "PUT",
+     "Adjustable/Buck/Off"
+    ],
+    [
+     "PUT",
+     "Adjustable/Buck/Voltage/{voltage}"
+    ],
+    [
+     "PUT",
+     "Adjustable/Buck/Bootstrap/On"
+    ],
+    [
+     "PUT",
+     "Adjustable/Buck/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "Motor/Limits"
+    ],
+    [
+     "POST",
+     "Motor/Limits/{Minimum}/{Maximum}/{Enabled}"
+    ],
+    [
+     "GET",
+     "Motor/Position"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Absolute/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Relative/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Halt"
+    ],
+    [
+     "GET",
+     "Environment/Temperature"
+    ],
+    [
+     "GET",
+     "Motor/Move/Status"
+    ],
+    [
+     "GET",
+     "Motor/Direction"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Clockwise"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Anticlockwise"
+    ],
+    [
+     "GET",
+     "Motor/HoldTorque"
+    ],
+    [
+     "POST",
+     "Motor/HoldTorque/On"
+    ],
+    [
+     "POST",
+     "Motor/HoldTorque/Off"
+    ],
+    [
+     "POST",
+     "Motor/Sync/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Speed"
+    ],
+    [
+     "POST",
+     "Motor/Speed/{speed}"
+    ],
+    [
+     "GET",
+     "Motor/Current"
+    ],
+    [
+     "POST",
+     "Motor/Current/{mA}"
+    ],
+    [
+     "GET",
+     "Motor/Microstep"
+    ],
+    [
+     "POST",
+     "Motor/Microstep/{ratio}"
+    ],
+    [
+     "GET",
+     "Hotspot"
+    ],
+    [
+     "GET",
+     "Hotspot/Status"
+    ],
+    [
+     "POST",
+     "Hotspot/On"
+    ],
+    [
+     "POST",
+     "Hotspot/Off"
+    ],
+    [
+     "PUT",
+     "Hotspot/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "GET",
+     "Wifi"
+    ],
+    [
+     "GET",
+     "Wifi/Scan"
+    ],
+    [
+     "PUT",
+     "Wifi/Connect/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "PUT",
+     "Wifi/FactoryReset"
+    ],
+    [
+     "PUT",
+     "Wifi/Channel/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Channel"
+    ],
+    [
+     "GET",
+     "Report/Power"
+    ],
+    [
+     "GET",
+     "Report/PowerConsumption"
+    ],
+    [
+     "GET",
+     "Report/Environment"
+    ],
+    [
+     "GET",
+     "Report"
+    ],
+    [
+     "GET",
+     "Temperature/Offset"
+    ],
+    [
+     "PUT",
+     "Temperature/Offset/{value}"
+    ],
+    [
+     "GET",
+     "Humidity/Offset"
+    ],
+    [
+     "PUT",
+     "Humidity/Offset/{value}"
+    ],
+    [
+     "GET",
+     "Environment/Temperature/Compensation"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/On"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Off"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Threshold/{temperature}"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Steps/{steps}"
+    ],
+    [
+     "GET",
+     "Led"
+    ],
+    [
+     "POST",
+     "Led/On"
+    ],
+    [
+     "POST",
+     "Led/Off"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "PPBMicro": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Dew/Auto": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Dew/Auto/Aggressiveness": {
+     "level": 50
+    },
+    "Dew/Hub/Status": {
+     "hub": [
+      {
+       "current": {
+        "isOverCurrent": false,
+        "value": 1.25
+       },
+       "port": {
+        "number": 1,
+        "power": 40
+       }
+      },
+      {
+       "current": {
+        "isOverCurrent": false,
+        "value": 1.25
+       },
+       "port": {
+        "number": 2,
+        "power": 40
+       }
+      }
+     ]
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Power/Hub/Bootstrap": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Power/Hub/Status": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Power/Variable": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Power/Variable/Bootstrap": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Report": {
+     "ampsPerHour": 1.25,
+     "averageAmps": 1.25,
+     "current": 1.25,
+     "dewHubStatus": {
+      "hub": [
+       {
+        "current": {
+         "isOverCurrent": false,
+         "value": 1.25
+        },
+        "port": {
+         "number": 1,
+         "power": 40
+        }
+       },
+       {
+        "current": {
+         "isOverCurrent": false,
+         "value": 1.25
+        },
+        "port": {
+         "number": 2,
+         "power": 40
+        }
+       }
+      ]
+     },
+     "dewPoint": 3.4,
+     "humidity": 70,
+     "isOverCurrent": false,
+     "power": 40,
+     "powerHubStatus": {
+      "state": "ON"
+     },
+     "powerVariablePortStatus": {
+      "state": "ON"
+     },
+     "ppbA_DualUSB2Status": {
+      "state": "ON"
+     },
+     "quadCurrent": 1.25,
+     "temperature": 8.5,
+     "upTime": "2.03:04:05.0000000",
+     "voltage": 12,
+     "wattPerHour": 1.25
+    },
+    "Report/Environment": {
+     "dewPoint": 3.4,
+     "humidity": 70,
+     "temperature": 8.5
+    },
+    "Report/Power": {
+     "current": 1.25,
+     "power": 40,
+     "voltage": 12
+    },
+    "Report/PowerConsumption": {
+     "ampsPerHour": 1.25,
+     "averageAmps": 1.25,
+     "wattPerHour": 1.25
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "Recycle"
+    ],
+    [
+     "GET",
+     "Power/Hub/Bootstrap"
+    ],
+    [
+     "POST",
+     "Power/Hub/Bootstrap/On"
+    ],
+    [
+     "POST",
+     "Power/Hub/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "Power/Variable/Bootstrap"
+    ],
+    [
+     "POST",
+     "Power/Variable/Bootstrap/On"
+    ],
+    [
+     "POST",
+     "Power/Variable/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "Power/Hub/Status"
+    ],
+    [
+     "PUT",
+     "Power/Hub/On"
+    ],
+    [
+     "PUT",
+     "Power/Hub/Off"
+    ],
+    [
+     "GET",
+     "Power/Variable"
+    ],
+    [
+     "PUT",
+     "Power/Variable/On"
+    ],
+    [
+     "PUT",
+     "Power/Variable/Off"
+    ],
+    [
+     "POST",
+     "Power/Variable/{voltage}"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/On/Max"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/{dewPower}"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/Off"
+    ],
+    [
+     "GET",
+     "Dew/Auto"
+    ],
+    [
+     "POST",
+     "Dew/Auto/On"
+    ],
+    [
+     "POST",
+     "Dew/Auto/Off"
+    ],
+    [
+     "GET",
+     "Dew/Auto/Aggressiveness"
+    ],
+    [
+     "POST",
+     "Dew/Auto/Aggressiveness/{level}"
+    ],
+    [
+     "GET",
+     "Dew/Hub/Status"
+    ],
+    [
+     "POST",
+     "Led/On"
+    ],
+    [
+     "POST",
+     "Led/Off"
+    ],
+    [
+     "GET",
+     "Report/Power"
+    ],
+    [
+     "GET",
+     "Report/PowerConsumption"
+    ],
+    [
+     "GET",
+     "Report/Environment"
+    ],
+    [
+     "GET",
+     "Report"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "ProdigyMF": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Environment/Temperature": {
+     "temperature": 8.5
+    },
+    "Environment/Temperature/Compensation": {
+     "enabled": {
+      "state": "ON"
+     },
+     "moveSteps": 7,
+     "temperatureThreshold": {
+      "temperature": 8.5
+     }
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Motor/Backlash": {
+     "steps": 25000
+    },
+    "Motor/Limits": {
+     "enabled": false,
+     "maximum": 7,
+     "minimum": 7
+    },
+    "Motor/Move/Status": {
+     "isMoving": false
+    },
+    "Motor/Position": {
+     "steps": 25000
+    },
+    "Motor/Speed": {
+     "speed": 7
+    },
+    "Power/Hub/Status": {
+     "hub": [
+      {
+       "number": 1,
+       "portType": "text",
+       "state": "ON"
+      },
+      {
+       "number": 2,
+       "portType": "text",
+       "state": "ON"
+      }
+     ]
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "USB/Hub/Status": {
+     "ports": [
+      {
+       "port": {
+        "number": 1,
+        "portType": "text",
+        "state": "ON"
+       }
+      },
+      {
+       "port": {
+        "number": 2,
+        "portType": "text",
+        "state": "ON"
+       }
+      }
+     ]
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "GET",
+     "Motor/Limits"
+    ],
+    [
+     "POST",
+     "Motor/Limits/{Minimum}/{Maximum}/{Enabled}"
+    ],
+    [
+     "GET",
+     "Motor/Position"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Absolute/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Relative/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Halt"
+    ],
+    [
+     "GET",
+     "Environment/Temperature"
+    ],
+    [
+     "GET",
+     "Motor/Move/Status"
+    ],
+    [
+     "GET",
+     "Motor/Backlash"
+    ],
+    [
+     "POST",
+     "Motor/Backlash/{steps}"
+    ],
+    [
+     "POST",
+     "Motor/Sync/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Speed"
+    ],
+    [
+     "POST",
+     "Motor/Speed/{speed}"
+    ],
+    [
+     "POST",
+     "Motor/Park"
+    ],
+    [
+     "GET",
+     "Power/{portnumber}"
+    ],
+    [
+     "PUT",
+     "Power/{portNumber}/On"
+    ],
+    [
+     "PUT",
+     "Power/{portNumber}/Off"
+    ],
+    [
+     "GET",
+     "Power/Hub/Status"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/On"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/Off"
+    ],
+    [
+     "GET",
+     "USB/Hub/Status"
+    ],
+    [
+     "GET",
+     "Environment/Temperature/Compensation"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/On"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Off"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Threshold/{temperature}"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Steps/{steps}"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "SaddlePowerBox": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Dew/Auto": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Dew/Auto/Aggressiveness": {
+     "level": 50
+    },
+    "Dew/Hub/Status": {
+     "hub": [
+      {
+       "current": {
+        "isOverCurrent": false,
+        "value": 1.25
+       },
+       "port": {
+        "number": 1,
+        "power": 40
+       }
+      },
+      {
+       "current": {
+        "isOverCurrent": false,
+        "value": 1.25
+       },
+       "port": {
+        "number": 2,
+        "power": 40
+       }
+      }
+     ]
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Humidity/Offset": {
+     "value": 1.25
+    },
+    "Power/Hub/Bootstrap": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Power/Hub/Status": {
+     "switch": {
+      "state": "ON"
+     }
+    },
+    "Report": {
+     "ampsPerHour": 1.25,
+     "averageAmps": 1.25,
+     "current": 1.25,
+     "dewHubStatus": {
+      "hub": [
+       {
+        "current": {
+         "isOverCurrent": false,
+         "value": 1.25
+        },
+        "port": {
+         "number": 1,
+         "power": 40
+        }
+       },
+       {
+        "current": {
+         "isOverCurrent": false,
+         "value": 1.25
+        },
+        "port": {
+         "number": 2,
+         "power": 40
+        }
+       }
+      ]
+     },
+     "dewPoint": 3.4,
+     "humidity": 70,
+     "isOverCurrent": false,
+     "power": 40,
+     "powerHubStatus": {
+      "state": "ON"
+     },
+     "powerVariablePortStatus": {
+      "state": "ON"
+     },
+     "ppbA_DualUSB2Status": {
+      "state": "ON"
+     },
+     "quadCurrent": 1.25,
+     "temperature": 8.5,
+     "upTime": "2.03:04:05.0000000",
+     "voltage": 12,
+     "wattPerHour": 1.25
+    },
+    "Report/Environment": {
+     "dewPoint": 3.4,
+     "humidity": 70,
+     "temperature": 8.5
+    },
+    "Report/Power": {
+     "current": 1.25,
+     "power": 40,
+     "voltage": 12
+    },
+    "Report/PowerConsumption": {
+     "ampsPerHour": 1.25,
+     "averageAmps": 1.25,
+     "wattPerHour": 1.25
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Temperature/Offset": {
+     "value": 1.25
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "GET",
+     "Power/Hub/Bootstrap"
+    ],
+    [
+     "GET",
+     "Power/{portnumber}/Bootstrap"
+    ],
+    [
+     "PUT",
+     "Power/{portnumber}/Bootstrap/On"
+    ],
+    [
+     "PUT",
+     "Power/{portnumber}/Bootstrap/Off"
+    ],
+    [
+     "POST",
+     "Power/Hub/Bootstrap/On"
+    ],
+    [
+     "POST",
+     "Power/Hub/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "Power/Hub/Status"
+    ],
+    [
+     "PUT",
+     "Power/Hub/On"
+    ],
+    [
+     "PUT",
+     "Power/Hub/Off"
+    ],
+    [
+     "GET",
+     "Power/{portnumber}/Status"
+    ],
+    [
+     "GET",
+     "Power/{portnumber}"
+    ],
+    [
+     "PUT",
+     "Power/{portnumber}/On"
+    ],
+    [
+     "PUT",
+     "Power/{portnumber}/Off"
+    ],
+    [
+     "GET",
+     "Adjustable/{portNumber}/Mode"
+    ],
+    [
+     "PUT",
+     "Adjustable/{portNumber}/Mode/Dew"
+    ],
+    [
+     "PUT",
+     "Adjustable/{portNumber}/Mode/Switch"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/On/Max"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/{dewPower}"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/Off"
+    ],
+    [
+     "GET",
+     "Dew/Auto"
+    ],
+    [
+     "POST",
+     "Dew/Auto/On"
+    ],
+    [
+     "POST",
+     "Dew/Auto/Off"
+    ],
+    [
+     "GET",
+     "Dew/Auto/Aggressiveness"
+    ],
+    [
+     "POST",
+     "Dew/Auto/Aggressiveness/{level}"
+    ],
+    [
+     "GET",
+     "Dew/Hub/Status"
+    ],
+    [
+     "POST",
+     "Led/On"
+    ],
+    [
+     "POST",
+     "Led/Off"
+    ],
+    [
+     "GET",
+     "Report/Power"
+    ],
+    [
+     "GET",
+     "Report/PowerConsumption"
+    ],
+    [
+     "GET",
+     "Report/Environment"
+    ],
+    [
+     "GET",
+     "Report"
+    ],
+    [
+     "GET",
+     "Temperature/Offset"
+    ],
+    [
+     "PUT",
+     "Temperature/Offset/{value}"
+    ],
+    [
+     "GET",
+     "Humidity/Offset"
+    ],
+    [
+     "PUT",
+     "Humidity/Offset/{value}"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "ScopsOAG": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Led": {
+     "state": "ON"
+    },
+    "Motor/Limits": {
+     "enabled": false,
+     "maximum": 7,
+     "minimum": 7
+    },
+    "Motor/Move/Status": {
+     "isMoving": false
+    },
+    "Motor/Position": {
+     "steps": 25000
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "GET",
+     "Motor/Limits"
+    ],
+    [
+     "POST",
+     "Motor/Limits/{Minimum}/{Maximum}/{Enabled}"
+    ],
+    [
+     "GET",
+     "Motor/Position"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Absolute/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Relative/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Halt"
+    ],
+    [
+     "GET",
+     "Motor/Move/Status"
+    ],
+    [
+     "POST",
+     "Motor/Sync/{steps}"
+    ],
+    [
+     "GET",
+     "Led"
+    ],
+    [
+     "POST",
+     "Led/On"
+    ],
+    [
+     "POST",
+     "Led/Off"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "UPBv2": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Channel/Info": {
+     "activeChannel": "text",
+     "channels": [
+      "text",
+      "text"
+     ]
+    },
+    "Dew/Auto": {
+     "profileNumber": 7
+    },
+    "Dew/Hub/Status": {
+     "aggressiveness": {
+      "level": 50
+     },
+     "autoProfile": {
+      "profileNumber": 7
+     },
+     "hub": [
+      {
+       "current": {
+        "isOverCurrent": false,
+        "value": 1.25
+       },
+       "port": {
+        "number": 1,
+        "power": 40
+       }
+      },
+      {
+       "current": {
+        "isOverCurrent": false,
+        "value": 1.25
+       },
+       "port": {
+        "number": 2,
+        "power": 40
+       }
+      }
+     ]
+    },
+    "Environment/Temperature": {
+     "temperature": 8.5
+    },
+    "Environment/Temperature/Compensation": {
+     "enabled": {
+      "state": "ON"
+     },
+     "moveSteps": 7,
+     "temperatureThreshold": {
+      "temperature": 8.5
+     }
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Motor/Acceleration": {
+     "state": "ON"
+    },
+    "Motor/Backlash": {
+     "steps": 25000
+    },
+    "Motor/Direction": {
+     "clockwise": false
+    },
+    "Motor/Limits": {
+     "enabled": false,
+     "maximum": 7,
+     "minimum": 7
+    },
+    "Motor/Move/Status": {
+     "isMoving": false
+    },
+    "Motor/Position": {
+     "steps": 25000
+    },
+    "Motor/Speed": {
+     "speed": 7
+    },
+    "Power/Bootstrap": {
+     "ports": [
+      {
+       "number": 1,
+       "portType": "text",
+       "state": "ON"
+      },
+      {
+       "number": 2,
+       "portType": "text",
+       "state": "ON"
+      }
+     ],
+     "variablePort": {
+      "voltage": 12
+     }
+    },
+    "Power/Hub/Status": {
+     "hub": [
+      {
+       "current": {
+        "isOverCurrent": false,
+        "value": 1.25
+       },
+       "port": {
+        "number": 1,
+        "portType": "text",
+        "state": "ON"
+       }
+      },
+      {
+       "current": {
+        "isOverCurrent": false,
+        "value": 1.25
+       },
+       "port": {
+        "number": 2,
+        "portType": "text",
+        "state": "ON"
+       }
+      }
+     ]
+    },
+    "Report": {
+     "ampsPerHour": 1.25,
+     "averageAmps": 1.25,
+     "current": 1.25,
+     "dewAutoProfile": {
+      "profileNumber": 7
+     },
+     "dewHubStatus": [
+      {
+       "current": {
+        "isOverCurrent": false,
+        "value": 1.25
+       },
+       "port": {
+        "number": 1,
+        "power": 40
+       }
+      },
+      {
+       "current": {
+        "isOverCurrent": false,
+        "value": 1.25
+       },
+       "port": {
+        "number": 2,
+        "power": 40
+       }
+      }
+     ],
+     "dewPoint": 3.4,
+     "humidity": 70,
+     "motorBacklash": {
+      "steps": 25000
+     },
+     "motorDirection": {
+      "clockwise": false
+     },
+     "motorMoveStatus": {
+      "isMoving": false
+     },
+     "motorPosition": {
+      "steps": 25000
+     },
+     "power": 40,
+     "powerHubStatus": {
+      "hub": [
+       {
+        "current": {
+         "isOverCurrent": false,
+         "value": 1.25
+        },
+        "port": {
+         "number": 1,
+         "portType": "text",
+         "state": "ON"
+        }
+       },
+       {
+        "current": {
+         "isOverCurrent": false,
+         "value": 1.25
+        },
+        "port": {
+         "number": 2,
+         "portType": "text",
+         "state": "ON"
+        }
+       }
+      ]
+     },
+     "temperature": 8.5,
+     "upTime": "2.03:04:05.0000000",
+     "usbHubStatus": {
+      "ports": [
+       {
+        "port": {
+         "number": 1,
+         "portType": "text",
+         "state": "ON"
+        }
+       },
+       {
+        "port": {
+         "number": 2,
+         "portType": "text",
+         "state": "ON"
+        }
+       }
+      ]
+     },
+     "voltage": 12,
+     "wattPerHour": 1.25
+    },
+    "Report/Environment": {
+     "dewPoint": 3.4,
+     "humidity": 70,
+     "temperature": 8.5
+    },
+    "Report/Power": {
+     "current": 1.25,
+     "power": 40,
+     "voltage": 12
+    },
+    "Report/PowerConsumption": {
+     "ampsPerHour": 1.25,
+     "averageAmps": 1.25,
+     "wattPerHour": 1.25
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "USB/Bootstrap": {
+     "ports": [
+      {
+       "number": 1,
+       "portType": "text",
+       "state": "ON"
+      },
+      {
+       "number": 2,
+       "portType": "text",
+       "state": "ON"
+      }
+     ]
+    },
+    "USB/Hub/Status": {
+     "ports": [
+      {
+       "port": {
+        "number": 1,
+        "portType": "text",
+        "state": "ON"
+       }
+      },
+      {
+       "port": {
+        "number": 2,
+        "portType": "text",
+        "state": "ON"
+       }
+      }
+     ]
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "GET",
+     "Channel/Info"
+    ],
+    [
+     "PUT",
+     "Recycle"
+    ],
+    [
+     "PUT",
+     "Power/{portNumber}/On"
+    ],
+    [
+     "PUT",
+     "Power/{portNumber}/Off"
+    ],
+    [
+     "GET",
+     "Power/Hub/Status"
+    ],
+    [
+     "POST",
+     "Power/{portNumber}/Bootstrap/On"
+    ],
+    [
+     "POST",
+     "Power/{portNumber}/Bootstrap/Off"
+    ],
+    [
+     "POST",
+     "Power/Variable/{voltage}"
+    ],
+    [
+     "GET",
+     "Power/Bootstrap"
+    ],
+    [
+     "GET",
+     "Dew/Hub/Status"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/On/Max"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/{dewPower}"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/Off"
+    ],
+    [
+     "POST",
+     "Dew/Auto/{profileNumber}"
+    ],
+    [
+     "GET",
+     "Dew/Auto"
+    ],
+    [
+     "POST",
+     "Dew/Auto/Aggressiveness/{level}"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/On"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/Off"
+    ],
+    [
+     "GET",
+     "USB/Hub/Status"
+    ],
+    [
+     "POST",
+     "USB/{portNumber}/Bootstrap/On"
+    ],
+    [
+     "POST",
+     "USB/{portNumber}/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "USB/Bootstrap"
+    ],
+    [
+     "GET",
+     "Motor/Limits"
+    ],
+    [
+     "POST",
+     "Motor/Limits/{Minimum}/{Maximum}/{Enabled}"
+    ],
+    [
+     "GET",
+     "Motor/Position"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Absolute/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Relative/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Halt"
+    ],
+    [
+     "GET",
+     "Environment/Temperature"
+    ],
+    [
+     "GET",
+     "Motor/Move/Status"
+    ],
+    [
+     "GET",
+     "Motor/Backlash"
+    ],
+    [
+     "POST",
+     "Motor/Backlash/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Direction"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Clockwise"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Anticlockwise"
+    ],
+    [
+     "POST",
+     "Motor/Sync/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Speed"
+    ],
+    [
+     "POST",
+     "Motor/Speed/{speed}"
+    ],
+    [
+     "GET",
+     "Motor/Acceleration"
+    ],
+    [
+     "POST",
+     "Motor/Acceleration/On"
+    ],
+    [
+     "POST",
+     "Motor/Acceleration/Off"
+    ],
+    [
+     "GET",
+     "Report/Power"
+    ],
+    [
+     "GET",
+     "Report/PowerConsumption"
+    ],
+    [
+     "GET",
+     "Report/Environment"
+    ],
+    [
+     "GET",
+     "Report"
+    ],
+    [
+     "GET",
+     "Environment/Temperature/Compensation"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/On"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Off"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Threshold/{temperature}"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Steps/{steps}"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "UPBv3": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Adjustable/Boost": {
+     "bootStrap": {
+      "state": "ON"
+     },
+     "state": {
+      "state": "ON"
+     },
+     "type": "text",
+     "voltage": 12
+    },
+    "Adjustable/Buck": {
+     "bootStrap": {
+      "state": "ON"
+     },
+     "state": {
+      "state": "ON"
+     },
+     "type": "text",
+     "voltage": 12
+    },
+    "Channel/Info": {
+     "activeChannel": "text",
+     "channels": [
+      "text",
+      "text"
+     ]
+    },
+    "Dew/Hub/Status": {
+     "aggressiveness": {
+      "level": 50
+     },
+     "hub": [
+      {
+       "autoDew": {
+        "state": "ON"
+       },
+       "autoDewAggressiveness": 7,
+       "name": "text",
+       "portNumber": 1,
+       "power": 40
+      },
+      {
+       "autoDew": {
+        "state": "ON"
+       },
+       "autoDewAggressiveness": 7,
+       "name": "text",
+       "portNumber": 2,
+       "power": 40
+      }
+     ]
+    },
+    "Environment/Temperature": {
+     "temperature": 8.5
+    },
+    "Environment/Temperature/Compensation": {
+     "enabled": {
+      "state": "ON"
+     },
+     "moveSteps": 7,
+     "temperatureThreshold": {
+      "temperature": 8.5
+     }
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Hotspot": {
+     "password": "text",
+     "ssid": "text"
+    },
+    "Hotspot/Status": {
+     "status": {
+      "state": "ON"
+     }
+    },
+    "Humidity/Offset": {
+     "value": 1.25
+    },
+    "Led": {
+     "state": "ON"
+    },
+    "Motor/Current": {
+     "current": 7
+    },
+    "Motor/Direction": {
+     "clockwise": false
+    },
+    "Motor/HoldTorque": {
+     "on": false
+    },
+    "Motor/Limits": {
+     "enabled": false,
+     "maximum": 7,
+     "minimum": 7
+    },
+    "Motor/Microstep": {
+     "ratio": 7
+    },
+    "Motor/Move/Status": {
+     "isMoving": false
+    },
+    "Motor/Position": {
+     "steps": 25000
+    },
+    "Motor/Speed": {
+     "speed": 7
+    },
+    "PWM/Hub/Status": {
+     "hub": [
+      {
+       "bootStrap": {
+        "state": "ON"
+       },
+       "current": 1.25,
+       "isOverCurrent": false,
+       "level": 50,
+       "name": "text",
+       "portNumber": 1
+      },
+      {
+       "bootStrap": {
+        "state": "ON"
+       },
+       "current": 1.25,
+       "isOverCurrent": false,
+       "level": 50,
+       "name": "text",
+       "portNumber": 2
+      }
+     ]
+    },
+    "Relay": {
+     "bootStrap": {
+      "state": "ON"
+     },
+     "state": {
+      "state": "ON"
+     }
+    },
+    "Report": {
+     "ampsPerHour": 1.25,
+     "averageAmps": 1.25,
+     "boost": {
+      "bootStrap": {
+       "state": "ON"
+      },
+      "state": {
+       "state": "ON"
+      },
+      "type": "text",
+      "voltage": 12
+     },
+     "buck": {
+      "bootStrap": {
+       "state": "ON"
+      },
+      "state": {
+       "state": "ON"
+      },
+      "type": "text",
+      "voltage": 12
+     },
+     "current": 1.25,
+     "dewHubStatus": {
+      "aggressiveness": {
+       "level": 50
+      },
+      "hub": [
+       {
+        "autoDew": {
+         "state": "ON"
+        },
+        "autoDewAggressiveness": 7,
+        "name": "text",
+        "portNumber": 1,
+        "power": 40
+       },
+       {
+        "autoDew": {
+         "state": "ON"
+        },
+        "autoDewAggressiveness": 7,
+        "name": "text",
+        "portNumber": 2,
+        "power": 40
+       }
+      ]
+     },
+     "dewPoint": 3.4,
+     "hasExternalSensor": false,
+     "humidity": 70,
+     "microstepRatio": {
+      "ratio": 7
+     },
+     "motorBacklash": {
+      "steps": 25000
+     },
+     "motorCurrent": {
+      "current": 7
+     },
+     "motorDirection": {
+      "clockwise": false
+     },
+     "motorHoldTorque": {
+      "on": false
+     },
+     "motorMoveStatus": {
+      "isMoving": false
+     },
+     "motorPosition": {
+      "steps": 25000
+     },
+     "power": 40,
+     "pwmHubStatus": {
+      "hub": [
+       {
+        "bootStrap": {
+         "state": "ON"
+        },
+        "current": 1.25,
+        "isOverCurrent": false,
+        "level": 50,
+        "name": "text",
+        "portNumber": 1
+       },
+       {
+        "bootStrap": {
+         "state": "ON"
+        },
+        "current": 1.25,
+        "isOverCurrent": false,
+        "level": 50,
+        "name": "text",
+        "portNumber": 2
+       }
+      ]
+     },
+     "relay": {
+      "bootStrap": {
+       "state": "ON"
+      },
+      "state": {
+       "state": "ON"
+      }
+     },
+     "temperature": 8.5,
+     "upTime": "2.03:04:05.0000000",
+     "usbHubStatus": {
+      "hub": [
+       {
+        "bootStrap": {
+         "state": "ON"
+        },
+        "name": "text",
+        "portNumber": 1,
+        "switch": {
+         "state": "ON"
+        }
+       },
+       {
+        "bootStrap": {
+         "state": "ON"
+        },
+        "name": "text",
+        "portNumber": 2,
+        "switch": {
+         "state": "ON"
+        }
+       }
+      ]
+     },
+     "voltage": 12,
+     "wattPerHour": 1.25
+    },
+    "Report/Environment": {
+     "dewPoint": 3.4,
+     "humidity": 70,
+     "temperature": 8.5
+    },
+    "Report/Power": {
+     "current": 1.25,
+     "power": 40,
+     "voltage": 12
+    },
+    "Report/PowerConsumption": {
+     "ampsPerHour": 1.25,
+     "averageAmps": 1.25,
+     "wattPerHour": 1.25
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Temperature/Offset": {
+     "value": 1.25
+    },
+    "USB/Hub/Status": {
+     "hub": [
+      {
+       "bootStrap": {
+        "state": "ON"
+       },
+       "name": "text",
+       "portNumber": 1,
+       "switch": {
+        "state": "ON"
+       }
+      },
+      {
+       "bootStrap": {
+        "state": "ON"
+       },
+       "name": "text",
+       "portNumber": 2,
+       "switch": {
+        "state": "ON"
+       }
+      }
+     ]
+    },
+    "Wifi": {
+     "connected": false,
+     "wifiInfo": {
+      "ip": "text",
+      "isSecure": false,
+      "signalStrength": 7,
+      "ssid": "text"
+     }
+    },
+    "Wifi/Channel": {
+     "channel": 7
+    },
+    "Wifi/Scan": {
+     "networks": [
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      },
+      {
+       "ip": "text",
+       "isSecure": false,
+       "signalStrength": 7,
+       "ssid": "text"
+      }
+     ]
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "GET",
+     "Channel/Info"
+    ],
+    [
+     "PUT",
+     "Recycle"
+    ],
+    [
+     "GET",
+     "PWM/Hub/Status"
+    ],
+    [
+     "PUT",
+     "PWM/{portNumber}/{level}"
+    ],
+    [
+     "PUT",
+     "PWM/{portNumber}/On"
+    ],
+    [
+     "PUT",
+     "PWM/{portNumber}/Off"
+    ],
+    [
+     "PUT",
+     "PWM/{portNumber}/Name/{name}"
+    ],
+    [
+     "PUT",
+     "PWM/{portNumber}/Bootstrap/On"
+    ],
+    [
+     "PUT",
+     "PWM/{portNumber}/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "Dew/Hub/Status"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/On/Max"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/{dewPower}"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/Off"
+    ],
+    [
+     "PUT",
+     "SaveDewLevels"
+    ],
+    [
+     "PUT",
+     "Dew/Auto/{portNumber}/On"
+    ],
+    [
+     "PUT",
+     "Dew/Auto/{portNumber}/Off"
+    ],
+    [
+     "POST",
+     "Dew/Auto/{aggressiveness}"
+    ],
+    [
+     "POST",
+     "Dew/Auto/AggressivenessPerPort/{portNumber}/{aggressiveness}"
+    ],
+    [
+     "PUT",
+     "Dew/{portNumber}/Name/{name}"
+    ],
+    [
+     "GET",
+     "USB/Hub/Status"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/On"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/Off"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/Name/{name}"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/Bootstrap/On"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "Adjustable/Buck"
+    ],
+    [
+     "PUT",
+     "Adjustable/Buck/On"
+    ],
+    [
+     "PUT",
+     "Adjustable/Buck/Off"
+    ],
+    [
+     "PUT",
+     "Adjustable/Buck/Voltage/{voltage}"
+    ],
+    [
+     "PUT",
+     "Adjustable/Buck/Bootstrap/On"
+    ],
+    [
+     "PUT",
+     "Adjustable/Buck/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "Adjustable/Boost"
+    ],
+    [
+     "PUT",
+     "Adjustable/Boost/On"
+    ],
+    [
+     "PUT",
+     "Adjustable/Boost/Off"
+    ],
+    [
+     "PUT",
+     "Adjustable/Boost/Voltage/{voltage}"
+    ],
+    [
+     "PUT",
+     "Adjustable/Boost/Bootstrap/On"
+    ],
+    [
+     "PUT",
+     "Adjustable/Boost/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "Relay"
+    ],
+    [
+     "PUT",
+     "Relay/On"
+    ],
+    [
+     "PUT",
+     "Relay/Off"
+    ],
+    [
+     "PUT",
+     "Relay/Bootstrap/On"
+    ],
+    [
+     "PUT",
+     "Relay/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "Motor/Limits"
+    ],
+    [
+     "POST",
+     "Motor/Limits/{Minimum}/{Maximum}/{Enabled}"
+    ],
+    [
+     "GET",
+     "Motor/Position"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Absolute/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Relative/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Halt"
+    ],
+    [
+     "GET",
+     "Environment/Temperature"
+    ],
+    [
+     "GET",
+     "Motor/Move/Status"
+    ],
+    [
+     "GET",
+     "Motor/Direction"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Clockwise"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Anticlockwise"
+    ],
+    [
+     "GET",
+     "Motor/HoldTorque"
+    ],
+    [
+     "POST",
+     "Motor/HoldTorque/On"
+    ],
+    [
+     "POST",
+     "Motor/HoldTorque/Off"
+    ],
+    [
+     "POST",
+     "Motor/Sync/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Speed"
+    ],
+    [
+     "POST",
+     "Motor/Speed/{speed}"
+    ],
+    [
+     "GET",
+     "Motor/Current"
+    ],
+    [
+     "POST",
+     "Motor/Current/{mA}"
+    ],
+    [
+     "GET",
+     "Motor/Microstep"
+    ],
+    [
+     "POST",
+     "Motor/Microstep/{ratio}"
+    ],
+    [
+     "GET",
+     "Hotspot"
+    ],
+    [
+     "GET",
+     "Hotspot/Status"
+    ],
+    [
+     "POST",
+     "Hotspot/On"
+    ],
+    [
+     "POST",
+     "Hotspot/Off"
+    ],
+    [
+     "PUT",
+     "Hotspot/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "GET",
+     "Wifi"
+    ],
+    [
+     "GET",
+     "Wifi/Scan"
+    ],
+    [
+     "PUT",
+     "Wifi/Connect/SSID/{ssid}/Password/{password}"
+    ],
+    [
+     "PUT",
+     "Wifi/FactoryReset"
+    ],
+    [
+     "PUT",
+     "Wifi/Channel/{value}"
+    ],
+    [
+     "GET",
+     "Wifi/Channel"
+    ],
+    [
+     "GET",
+     "Report/Power"
+    ],
+    [
+     "GET",
+     "Report/PowerConsumption"
+    ],
+    [
+     "GET",
+     "Report/Environment"
+    ],
+    [
+     "GET",
+     "Report"
+    ],
+    [
+     "GET",
+     "Temperature/Offset"
+    ],
+    [
+     "PUT",
+     "Temperature/Offset/{value}"
+    ],
+    [
+     "GET",
+     "Humidity/Offset"
+    ],
+    [
+     "PUT",
+     "Humidity/Offset/{value}"
+    ],
+    [
+     "GET",
+     "Environment/Temperature/Compensation"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/On"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Off"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Threshold/{temperature}"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Steps/{steps}"
+    ],
+    [
+     "GET",
+     "Led"
+    ],
+    [
+     "POST",
+     "Led/On"
+    ],
+    [
+     "POST",
+     "Led/Off"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "USBControlHub": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Led": {
+     "state": "ON"
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "USB/Bootstrap": {
+     "ports": [
+      {
+       "number": 1,
+       "portType": "text",
+       "state": "ON"
+      },
+      {
+       "number": 2,
+       "portType": "text",
+       "state": "ON"
+      }
+     ]
+    },
+    "USB/Hub/Status": {
+     "ports": [
+      {
+       "port": {
+        "number": 1,
+        "portType": "text",
+        "state": "ON"
+       }
+      },
+      {
+       "port": {
+        "number": 2,
+        "portType": "text",
+        "state": "ON"
+       }
+      }
+     ]
+    },
+    "USB/Voltage": {
+     "volt": 12.1
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/On"
+    ],
+    [
+     "PUT",
+     "USB/{portNumber}/Off"
+    ],
+    [
+     "GET",
+     "USB/Hub/Status"
+    ],
+    [
+     "POST",
+     "USB/{portNumber}/Bootstrap/On"
+    ],
+    [
+     "POST",
+     "USB/{portNumber}/Bootstrap/Off"
+    ],
+    [
+     "GET",
+     "USB/Voltage"
+    ],
+    [
+     "GET",
+     "USB/Bootstrap"
+    ],
+    [
+     "GET",
+     "Led"
+    ],
+    [
+     "POST",
+     "Led/On"
+    ],
+    [
+     "POST",
+     "Led/Off"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  },
+  "Uranus": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Astronomical/Info": {
+     "sunriseMinutesFromMidnight": 1.25,
+     "sunsetMinutesFromMidnight": 1.25
+    },
+    "Channel/Info": {
+     "activeChannel": "text",
+     "channels": [
+      "text",
+      "text"
+     ]
+    },
+    "Cloud/Offset": {
+     "sensitivity": 7
+    },
+    "Display": {
+     "state": {
+      "state": "ON"
+     }
+    },
+    "Firmware/Version": {
+     "build": 7,
+     "major": 7,
+     "minor": 7,
+     "revision": 7,
+     "version": "text"
+    },
+    "Humidity/Offset": {
+     "value": 1.25
+    },
+    "IRCoefficient": {
+     "value": 7
+    },
+    "Memory/Info": {
+     "totalRecords": 7
+    },
+    "NMEA": {
+     "port": {
+      "state": "ON"
+     }
+    },
+    "NotSafeCloudsLimit": {
+     "percent": 7
+    },
+    "Report": {
+     "absolutePressure": {
+      "hPa": 1012.5
+     },
+     "altitude": {
+      "meters": 7
+     },
+     "barometricAltitude": {
+      "meters": 7
+     },
+     "cloudCoverage": {
+      "percentage": 30
+     },
+     "dateTime": "2026-12-18T21:00:00Z",
+     "dewPoint": {
+      "temperature": 8.5
+     },
+     "illuminance": {
+      "lux": 0.02
+     },
+     "isGpsFixed": false,
+     "latitude": {
+      "dd": {
+       "decimalDegree": 45.25
+      },
+      "dms": {
+       "degree": 7,
+       "minute": 7,
+       "second": 1.25,
+       "standardFormat": "12:34:56"
+      }
+     },
+     "longitude": {
+      "dd": {
+       "decimalDegree": 45.25
+      },
+      "dms": {
+       "degree": 7,
+       "minute": 7,
+       "second": 1.25,
+       "standardFormat": "12:34:56"
+      }
+     },
+     "nelm": {
+      "vMag": 5.9
+     },
+     "relativeHumidity": {
+      "percentage": 30
+     },
+     "relativePressure": {
+      "hPa": 1012.5
+     },
+     "skyQuality": {
+      "mpsas": 20.1
+     },
+     "skyTemperature": {
+      "temperature": 8.5
+     },
+     "temperature": {
+      "temperature": 8.5
+     },
+     "temperatureDifference": {
+      "temperature": 8.5
+     },
+     "totalSatellites": 7
+    },
+    "SQMOffset": {
+     "microLum": 7
+    },
+    "SleepMode": {
+     "minutes": 7
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    },
+    "Temperature/Offset": {
+     "value": 1.25
+    },
+    "TimeZone": {
+     "hours": 7,
+     "minutes": 7,
+     "utcOffset": "text"
+    },
+    "Units": {
+     "type": "text"
+    },
+    "UserMeasurements": {
+     "measurments": [
+      {
+       "altitude": 7,
+       "cloudCoverage": 7,
+       "dateTimeOffset": "2026-12-18T21:00:00Z",
+       "humidity": 70,
+       "isGPSFixed": false,
+       "latitude": 1.25,
+       "longitude": 1.25,
+       "pressure": 1.25,
+       "rowUniqueKey": 7,
+       "skyQuality": 1.25,
+       "temperature": 8.5
+      },
+      {
+       "altitude": 7,
+       "cloudCoverage": 7,
+       "dateTimeOffset": "2026-12-18T21:00:00Z",
+       "humidity": 70,
+       "isGPSFixed": false,
+       "latitude": 1.25,
+       "longitude": 1.25,
+       "pressure": 1.25,
+       "rowUniqueKey": 7,
+       "skyQuality": 1.25,
+       "temperature": 8.5
+      }
+     ]
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "GET",
+     "Firmware/Version"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "PUT",
+     "Reboot"
+    ],
+    [
+     "GET",
+     "Channel/Info"
+    ],
+    [
+     "POST",
+     "Units/Metric"
+    ],
+    [
+     "POST",
+     "Units/Imperial"
+    ],
+    [
+     "GET",
+     "Units"
+    ],
+    [
+     "POST",
+     "NMEA/On"
+    ],
+    [
+     "POST",
+     "NMEA/Off"
+    ],
+    [
+     "GET",
+     "NMEA"
+    ],
+    [
+     "POST",
+     "SleepMode/{minutes}"
+    ],
+    [
+     "GET",
+     "SleepMode"
+    ],
+    [
+     "POST",
+     "SQMOffset/{microlum}"
+    ],
+    [
+     "GET",
+     "SQMOffset"
+    ],
+    [
+     "POST",
+     "TimeZone/{utcoffset}"
+    ],
+    [
+     "GET",
+     "TimeZone"
+    ],
+    [
+     "GET",
+     "Memory/Info"
+    ],
+    [
+     "PUT",
+     "Memory/Clear"
+    ],
+    [
+     "PUT",
+     "Memory/StoreRecord"
+    ],
+    [
+     "GET",
+     "Display"
+    ],
+    [
+     "POST",
+     "Display/On"
+    ],
+    [
+     "POST",
+     "Display/Off"
+    ],
+    [
+     "GET",
+     "IRCoefficient"
+    ],
+    [
+     "POST",
+     "IRCoefficient/{value}"
+    ],
+    [
+     "GET",
+     "Astronomical/Info"
+    ],
+    [
+     "GET",
+     "Temperature/Offset"
+    ],
+    [
+     "PUT",
+     "Temperature/Offset/{value}"
+    ],
+    [
+     "GET",
+     "Cloud/Offset"
+    ],
+    [
+     "PUT",
+     "Cloud/Offset/{value}"
+    ],
+    [
+     "GET",
+     "Humidity/Offset"
+    ],
+    [
+     "PUT",
+     "Humidity/Offset/{value}"
+    ],
+    [
+     "GET",
+     "Report"
+    ],
+    [
+     "GET",
+     "UserMeasurements"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ],
+    [
+     "POST",
+     "NotSafeCloudsLimit/{percent}"
+    ],
+    [
+     "GET",
+     "NotSafeCloudsLimit"
+    ]
+   ]
+  },
+  "XMC": {
+   "examples": {
+    "Active": {
+     "state": "ON"
+    },
+    "Environment/Temperature": {
+     "temperature": 8.5
+    },
+    "Environment/Temperature/Compensation": {
+     "enabled": {
+      "state": "ON"
+     },
+     "moveSteps": 7,
+     "temperatureThreshold": {
+      "temperature": 8.5
+     }
+    },
+    "Motor/Backlash": {
+     "steps": 25000
+    },
+    "Motor/Direction": {
+     "clockwise": false
+    },
+    "Motor/Limits": {
+     "enabled": false,
+     "maximum": 7,
+     "minimum": 7
+    },
+    "Motor/Move/Status": {
+     "isMoving": false
+    },
+    "Motor/Position": {
+     "steps": 25000
+    },
+    "Motor/Speed": {
+     "speed": 7
+    },
+    "Motor/StepSize": {
+     "id": 1,
+     "name": "text"
+    },
+    "SoftwareConnection": {
+     "totalConnections": 7
+    }
+   },
+   "routes": [
+    [
+     "GET",
+     "Performance"
+    ],
+    [
+     "OPTIONS",
+     "Start"
+    ],
+    [
+     "OPTIONS",
+     "Stop"
+    ],
+    [
+     "GET",
+     "Profile/{key}"
+    ],
+    [
+     "GET",
+     "Profile"
+    ],
+    [
+     "POST",
+     "Profile/{key}/{value}"
+    ],
+    [
+     "GET",
+     "Active"
+    ],
+    [
+     "PUT",
+     "SoftwareConnection/{state}"
+    ],
+    [
+     "GET",
+     "SoftwareConnection"
+    ],
+    [
+     "GET",
+     "Motor/Limits"
+    ],
+    [
+     "POST",
+     "Motor/Limits/{Minimum}/{Maximum}/{Enabled}"
+    ],
+    [
+     "GET",
+     "Motor/Position"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Absolute/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Move/Relative/{steps}"
+    ],
+    [
+     "PUT",
+     "Motor/Halt"
+    ],
+    [
+     "GET",
+     "Environment/Temperature"
+    ],
+    [
+     "GET",
+     "Motor/Move/Status"
+    ],
+    [
+     "GET",
+     "Motor/Backlash"
+    ],
+    [
+     "POST",
+     "Motor/Backlash/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Direction"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Clockwise"
+    ],
+    [
+     "POST",
+     "Motor/Direction/Anticlockwise"
+    ],
+    [
+     "POST",
+     "Motor/Sync/{steps}"
+    ],
+    [
+     "GET",
+     "Motor/Speed"
+    ],
+    [
+     "POST",
+     "Motor/Speed/{speed}"
+    ],
+    [
+     "GET",
+     "Motor/StepSize"
+    ],
+    [
+     "POST",
+     "Motor/StepSize/Full"
+    ],
+    [
+     "POST",
+     "Motor/StepSize/Half"
+    ],
+    [
+     "POST",
+     "Motor/StepSize/Quarter"
+    ],
+    [
+     "POST",
+     "Motor/StepSize/Eighth"
+    ],
+    [
+     "GET",
+     "Environment/Temperature/Compensation"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/On"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Off"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Threshold/{temperature}"
+    ],
+    [
+     "POST",
+     "Environment/Temperature/Compensation/Steps/{steps}"
+    ],
+    [
+     "PUT",
+     "BuildFullCache"
+    ],
+    [
+     "PUT",
+     "CreateFullCache"
+    ]
+   ]
+  }
+ },
+ "source": "Unity server API document v1"
+}

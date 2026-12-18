@@ -71,6 +71,16 @@ def by_number(items: object, number: int, field: str = "portNumber") -> Message:
     raise KeyError(number)
 
 
+def by_port(items: object, number: int) -> Message:
+    """The item of a list like [{"port": {"number": 1, ...}, ...}] for this port number."""
+    if not isinstance(items, list):
+        raise TypeError("not a list")
+    for item in items:
+        if item["port"]["number"] == number:
+            return item
+    raise KeyError(number)
+
+
 def measurement(
     key: str,
     path: str,

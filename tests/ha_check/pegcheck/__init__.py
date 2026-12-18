@@ -56,7 +56,7 @@ async def run(hass):
     fake.mode = "ok"
     a.connected = b.connected = False
     r = await user()
-    check("no boxes", r.get("errors") == {"base": "no_boxes"}, r)
+    check("no devices", r.get("errors") == {"base": "no_devices"}, r)
     a.connected = True  # the second box turns up later
     r = await flow.async_configure(r["flow_id"], dict(data))
     check("entry created", r["type"] == "create_entry" and r["data"] == {"host": "127.0.0.1", "port": 32000}, r)
@@ -260,6 +260,73 @@ async def run(hass):
 
     d = json.dumps(await async_get_config_entry_diagnostics(hass, entry))
     check("diagnostics without serials", "AAAA1111" not in d and "localhost" not in d and "13.5" in d, d[:300])
+    # every other device in Unity's document, answering with the samples built from it
+    c = entry.runtime_data  # the address change above reloaded the entry
+    hass.states.async_set("input_boolean.imaging", "off")
+    for o in fake.others:
+        o.connected = True
+    fake.commands.clear()
+    await refresh()
+    await refresh()
+    for o in fake.others:
+        mine = [e for e in reg.entities.values() if e.unique_id.startswith(f"{o.serial}_") and not e.disabled_by]
+        bad = [e.entity_id for e in mine if (hass.states.get(e.entity_id) is None or hass.states.get(e.entity_id).state == "unavailable")]
+        check(f"{o.driver}: {len(mine)} entities, all available", mine and not bad, bad)
+    check("other devices: nothing sent by reading", fake.commands == [], fake.commands)
+    nyx = next(o for o in fake.others if o.driver == "NYX88")
+    controls = [e.entity_id for e in reg.entities.values() if e.unique_id.startswith(f"{nyx.serial}_") and e.domain in ("switch", "number", "select", "button")]
+    check("mount: nothing to control", controls == [], controls)
+
+    upb = next(o for o in fake.others if o.driver == "UPBv3")
+
+    def pwm_follows(o, method, path):
+        port, state = path.split("/")[1:3]
+        next(h for h in o.answers["Report"]["pwmHubStatus"]["hub"] if h["portNumber"] == int(port))["level"] = 0 if state == "Off" else 100
+
+    upb.on_command = pwm_follows
+    hass.states.async_set("input_boolean.imaging", "on")
+    fake.commands.clear()
+    e = await act("switch", "turn_off", upb, "port_2")
+    check("UPBv3: port off refused while guarded", "not allowed" in str(e) and not fake.commands, (e, fake.commands))
+    hass.states.async_set("input_boolean.imaging", "off")
+    e = await act("switch", "turn_off", upb, "port_2")
+    check("UPBv3: port off, confirmed", e is None and val(upb, "port_2") == "off" and fake.commands == [("Fake UPBv3", "PUT", "PWM/2/Off")], (e, val(upb, "port_2"), fake.commands))
+    fake.commands.clear()
+    e = await act("number", "set_value", upb, "buck_voltage", value=5)
+    check("UPBv3: buck voltage refused while the output is on", "off before" in str(e) and not fake.commands, (e, fake.commands))
+    e = await act("switch", "turn_off", upb, "usb_1")  # the fake's USB ports ignore commands
+    check("UPBv3: unconfirmed command reported", "did not confirm" in str(e) and fake.commands == [("Fake UPBv3", "PUT", "USB/1/Off")], (e, fake.commands))
+
+    dew = next(o for o in fake.others if o.driver == "DewMaster2")
+
+    def dew_follows(o, method, path):
+        port, power = path.split("/")[1:3]
+        by_port = {h["portNumber"]: h for h in o.answers["Dew/Hub/Status"]["hub"]}
+        by_port[int(port)]["power"] = int(power)
+
+    dew.on_command = dew_follows
+    fake.commands.clear()
+    e = await act("number", "set_value", dew, "dew_1_level", value=30)
+    check("DewMaster2: level set in Manual mode", e is None and val(dew, "dew_1_level") == "30" and fake.commands == [("Fake DewMaster2", "PUT", "Dew/1/30")], (e, fake.commands))
+    dew.answers["Dew/Hub/Status"]["hub"][0]["autoDew"]["control"] = "AUTODEW"
+    await refresh()
+    e = await act("number", "set_value", dew, "dew_1_level", value=50)
+    check("DewMaster2: level refused in automatic mode", "Manual mode" in str(e) and val(dew, "dew_1_mode") == "AutoDew", (e, val(dew, "dew_1_mode")))
+
+    cube = next(o for o in fake.others if o.driver == "FocusCube3")
+    fake.commands.clear()
+    hass.states.async_set("input_boolean.imaging", "on")
+    e = await act("button", "press", cube, "halt")
+    check("focuser: stop works even while guarded", e is None and fake.commands == [("Fake FocusCube3", "PUT", "Motor/Halt")], (e, fake.commands))
+    hass.states.async_set("input_boolean.imaging", "off")
+    flat = next(o for o in fake.others if o.driver == "FlatMaster")
+    fake.commands.clear()
+    e = await act("switch", "turn_on", flat, "panel")
+    check("flat panel: light on, state assumed", e is None and val(flat, "panel") == "on" and fake.commands == [("Fake FlatMaster", "PUT", "Panel/On")], (e, val(flat, "panel"), fake.commands))
+    for o in fake.others:
+        o.connected = False
+    await refresh()
+
     check("unload", await hass.config_entries.async_unload(entry.entry_id) and val(a, "voltage") == "unavailable")
     await fake.stop()
     await hass.config_entries.async_reload(entry.entry_id)

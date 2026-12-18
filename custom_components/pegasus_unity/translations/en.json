@@ -28,7 +28,7 @@
     "error": {
       "cannot_connect": "No answer. Is the computer on, is Unity running, and does its firewall let this port through?",
       "not_unity": "Something answered, but not like a Unity server.",
-      "no_boxes": "Unity runs, but has no Pocket Powerbox Advance connected."
+      "no_devices": "Unity runs, but has no supported Pegasus Astro device connected."
     },
     "abort": {
       "already_configured": "This server is already set up.",
@@ -39,7 +39,7 @@
     "step": {
       "init": {
         "title": "Protection",
-        "description": "While any of these is on, or cannot be read, the 12 V outputs, the adjustable output and the USB ports cannot be switched off, and the voltage change and restart are blocked.",
+        "description": "While any of these is on, or cannot be read, outputs that feed equipment cannot be switched off or turned down, and voltage changes and restarts are blocked.",
         "data": {
           "guard_entities": "Protect while on"
         }
@@ -71,6 +71,48 @@
       },
       "led": {
         "name": "Light"
+      },
+      "auto_heat": {
+        "name": "Automatic dew heating"
+      },
+      "boost": {
+        "name": "Boost output"
+      },
+      "boost_boot": {
+        "name": "Boost output at power-up"
+      },
+      "buck": {
+        "name": "Buck output"
+      },
+      "buck_boot": {
+        "name": "Buck output at power-up"
+      },
+      "dew_auto": {
+        "name": "Dew heater {port} automatic control"
+      },
+      "dslr": {
+        "name": "Camera output"
+      },
+      "panel": {
+        "name": "Light"
+      },
+      "power_port": {
+        "name": "Power port {port}"
+      },
+      "power_port_boot": {
+        "name": "Power port {port} at power-up"
+      },
+      "relay": {
+        "name": "Relay"
+      },
+      "relay_boot": {
+        "name": "Relay at power-up"
+      },
+      "usb_port": {
+        "name": "USB port {port}"
+      },
+      "usb_port_boot": {
+        "name": "USB port {port} at power-up"
       }
     },
     "sensor": {
@@ -100,6 +142,81 @@
       },
       "dew_current": {
         "name": "Dew heater {port} current"
+      },
+      "altitude": {
+        "name": "Altitude"
+      },
+      "angle": {
+        "name": "Angle"
+      },
+      "azimuth": {
+        "name": "Azimuth"
+      },
+      "cloud_cover": {
+        "name": "Cloud cover"
+      },
+      "cover": {
+        "name": "Cover"
+      },
+      "cover_angle": {
+        "name": "Cover angle"
+      },
+      "declination": {
+        "name": "Declination"
+      },
+      "filter": {
+        "name": "Filter position"
+      },
+      "illuminance": {
+        "name": "Sky brightness"
+      },
+      "limiting_magnitude": {
+        "name": "Naked-eye limiting magnitude"
+      },
+      "motor_position": {
+        "name": "Focus motor position"
+      },
+      "mount_mode": {
+        "name": "Mount mode"
+      },
+      "pitch": {
+        "name": "Pitch"
+      },
+      "position": {
+        "name": "Position"
+      },
+      "power_port_current": {
+        "name": "Power port {port} current"
+      },
+      "pressure": {
+        "name": "Pressure"
+      },
+      "right_ascension": {
+        "name": "Right ascension"
+      },
+      "roll": {
+        "name": "Roll"
+      },
+      "satellites": {
+        "name": "GPS satellites"
+      },
+      "sidereal_time": {
+        "name": "Sidereal time"
+      },
+      "site_altitude": {
+        "name": "Site altitude"
+      },
+      "sky_quality": {
+        "name": "Sky quality"
+      },
+      "sky_temperature": {
+        "name": "Sky temperature"
+      },
+      "sky_temperature_difference": {
+        "name": "Sky temperature difference"
+      },
+      "usb_voltage": {
+        "name": "USB voltage"
       }
     },
     "binary_sensor": {
@@ -108,6 +225,21 @@
       },
       "dew_overload": {
         "name": "Dew heater {port} overload"
+      },
+      "derotation": {
+        "name": "Derotation"
+      },
+      "gps_fix": {
+        "name": "GPS fix"
+      },
+      "motor_moving": {
+        "name": "Focus motor moving"
+      },
+      "moving": {
+        "name": "Moving"
+      },
+      "power_port_overload": {
+        "name": "Power port {port} overload"
       }
     },
     "number": {
@@ -116,16 +248,37 @@
       },
       "dew_level": {
         "name": "Dew heater {port}"
+      },
+      "boost_voltage": {
+        "name": "Boost output voltage"
+      },
+      "brightness": {
+        "name": "Brightness"
+      },
+      "buck_voltage": {
+        "name": "Buck output voltage"
+      },
+      "dew_aggressiveness": {
+        "name": "Dew heater {port} strength"
+      },
+      "dew_power": {
+        "name": "Dew heater"
       }
     },
     "select": {
       "adjustable_voltage": {
         "name": "Adjustable output voltage"
+      },
+      "dew_mode": {
+        "name": "Dew heater {port} mode"
       }
     },
     "button": {
       "reboot": {
         "name": "Restart"
+      },
+      "halt": {
+        "name": "Stop"
       }
     }
   }

@@ -3,6 +3,8 @@
 import asyncio
 import copy
 import json
+import re
+from pathlib import Path
 
 from aiohttp import web
 
@@ -23,9 +25,33 @@ class FakeBox:
         self.started, self.connected, self.deaf, self.settings_broken = True, True, False, False
 
 
+# Built from Unity's own API document by tests/contract/extract.py, copied in by run.sh.
+DOCUMENT = json.loads((Path(__file__).parent / "unity_api.json").read_text())["drivers"]
+
+
+def documented(driver, method, path):
+    for m, route in DOCUMENT[driver]["routes"]:
+        pattern = "".join("[^/]+" if p.startswith("{") else re.escape(p) for p in re.split(r"(\{[^}]+\})", route))
+        if m == method and re.fullmatch(pattern, path):
+            return True
+    return False
+
+
+class FakeOther:
+    """Any other device: answers every documented GET with the sample from Unity's document, accepts every
+    documented command and records it. on_command, if set, changes the answers like the real device would."""
+
+    def __init__(self, driver, number):
+        self.driver, self.serial, self.name = driver, f"{driver.upper()}{number:04d}", f"Fake {driver}"
+        self.key = f"{number:08d}-0000-4000-8000-000000000000"
+        self.answers = copy.deepcopy(DOCUMENT[driver]["examples"])
+        self.connected, self.on_command = False, None
+
+
 class FakeUnity:
     def __init__(self):
         self.boxes = [FakeBox("AAAA1111", "Scope A"), FakeBox("BBBB2222", "Scope B")]
+        self.others = [FakeOther(d, i) for i, d in enumerate(sorted(set(DOCUMENT) - {"PPBAdvance"}), 3)]
         self.commands, self.mode, self.runner = [], "ok", None
         self.reads = {}
 
@@ -54,10 +80,14 @@ class FakeUnity:
         if self.mode == "hang":
             await asyncio.sleep(60)
         if path == "Server/DeviceManager/Connected":
-            others = [{"uniqueKey": "x", "name": "FocusCube3", "fullName": "FocusCube 3", "deviceID": "FC3", "firmware": "1", "revision": "A"}]
-            return self.ok([{"uniqueKey": b.key, "name": "PPBAdvance", "fullName": "Pocket PowerBox Advance", "deviceID": b.serial, "firmware": "2.12.3", "revision": "A"} for b in self.boxes if b.connected] + others)
+            unknown = [{"uniqueKey": "x", "name": "SmartEye", "fullName": "A device Unity may add one day", "deviceID": "SE1", "firmware": "1", "revision": "A"}]
+            others = [{"uniqueKey": o.key, "name": o.driver, "fullName": o.driver, "deviceID": o.serial, "firmware": "1.0", "revision": "A"} for o in self.others if o.connected]
+            return self.ok([{"uniqueKey": b.key, "name": "PPBAdvance", "fullName": "Pocket PowerBox Advance", "deviceID": b.serial, "firmware": "2.12.3", "revision": "A"} for b in self.boxes if b.connected] + others + unknown)
         if path.startswith("Server/DeviceManager/Device/"):
-            return self.ok(next(b.name for b in self.boxes if b.key == path.split("/")[3]))
+            return self.ok(next(d.name for d in self.boxes + self.others if d.key == path.split("/")[3]))
+        other = next((o for o in self.others if o.key == request.query.get("DriverUniqueKey") and o.connected), None)
+        if other and path.startswith(f"Driver/{other.driver}/"):
+            return self.handle_other(other, method, path.removeprefix(f"Driver/{other.driver}/"))
         if not path.startswith("Driver/PPBAdvance/"):
             return web.Response(status=404)
         box = next((b for b in self.boxes if b.key == request.query.get("DriverUniqueKey") and b.connected), None)
@@ -74,6 +104,21 @@ class FakeUnity:
         if not box.started:
             return self.error("driver is not started")
         return self.get(box, path) if method == "GET" else self.command(box, method, path)
+
+    def handle_other(self, other, method, path):
+        if method == "OPTIONS" and path == "Start":
+            return self.ok({"uniqueKey": other.key, "name": other.driver, "message": {"state": "Started"}})
+        if not documented(other.driver, method, path):
+            return web.Response(status=405 if any(documented(other.driver, m, path) for m in ("GET", "PUT", "POST")) else 404)
+        if method == "GET":
+            self.reads[f"{other.driver}/{path}"] = self.reads.get(f"{other.driver}/{path}", 0) + 1
+            if path not in other.answers:
+                return self.error("not available")
+            return self.ok({"uniqueKey": other.key, "name": other.driver, "message": copy.deepcopy(other.answers[path])})
+        self.commands.append((other.name, method, path))
+        if other.on_command:
+            asyncio.get_running_loop().call_later(0.7, other.on_command, other, method, path)
+        return self.ok({"uniqueKey": other.key, "name": other.driver, "message": {"messageType": "accepted"}})
 
     def answer(self, box, message):
         return self.ok({"uniqueKey": box.key, "name": "PPBAdvance", "message": copy.deepcopy(message)})

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Sequence
+from dataclasses import dataclass
 
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import EntityCategory
@@ -33,6 +34,7 @@ REPORT = "Report"
 AUTO = "Dew/Auto"
 AGGRESSIVENESS = "Dew/Auto/Aggressiveness"
 VARIABLE = "Power/Variable"
+DSLR = "Power/DSLR"
 VOLTAGES = (3, 5, 8, 9, 12)
 LABELS = {1: "A", 2: "B"}  # as printed on the box
 
@@ -101,7 +103,36 @@ ADJUSTABLE_VOLTAGE = PegasusSelectDescription(
 )
 
 
-def _entities(readings: Readings, *, adjustable: bool, usb: bool) -> Sequence[Description]:
+@dataclass(frozen=True, slots=True)
+class Features:
+    """What a box of this family has besides the 12 V outputs and the dew heaters."""
+
+    adjustable: bool = False  # an adjustable output, with a power-up setting
+    voltage: bool = False  # the adjustable output's voltage can be read, and so set safely
+    usb: bool = False  # USB ports that switch together
+    dslr: bool = False  # a camera power output
+    hub_boot: bool = False  # a power-up setting for the 12 V outputs
+    dew_boot: bool = False  # a power-up setting for the dew heaters
+
+
+def _spec(drivers: tuple[str, ...], model: str, features: Features, *, experimental: bool = True) -> DeviceSpec:
+    slow = [AUTO, AGGRESSIVENESS]
+    slow += [VARIABLE] if features.voltage else []
+    slow += ["Power/Hub/Bootstrap"] if features.hub_boot else []
+    slow += ["Power/Variable/Bootstrap"] if features.adjustable else []
+    slow += ["Dew/Hub/Bootstrap"] if features.dew_boot else []
+    return DeviceSpec(
+        drivers=drivers,
+        model=model,
+        report=REPORT,
+        fast=(DSLR,) if features.dslr else (),
+        slow=tuple(slow),
+        entities=lambda r: _entities(r, features),
+        experimental=experimental,
+    )
+
+
+def _entities(readings: Readings, features: Features) -> Sequence[Description]:
     ports = dew_ports(readings)
     report = REPORT
     out: list[Description] = [
@@ -140,20 +171,6 @@ def _entities(readings: Readings, *, adjustable: bool, usb: bool) -> Sequence[De
             unit=None,
             config=True,
         ),
-        boot_setting(
-            "hub_boot",
-            "Power/Hub/Bootstrap",
-            _boot_state,
-            "the 12 V outputs",
-            lambda on: Command("POST", f"Power/Hub/Bootstrap/{on_off(on)}"),
-        ),
-        boot_setting(
-            "dew_boot",
-            "Dew/Hub/Bootstrap",
-            _boot_state,
-            "the dew heaters",
-            lambda on: Command("POST", f"Dew/Hub/Bootstrap/{on_off(on)}"),
-        ),
         assumed_switch("led", "the light", lambda on: Command("POST", f"Led/{on_off(on)}")),
         reboot(),
     ]
@@ -187,7 +204,27 @@ def _entities(readings: Readings, *, adjustable: bool, usb: bool) -> Sequence[De
                 placeholders={"port": LABELS.get(port, str(port))},
             ),
         ]
-    if adjustable:
+    if features.hub_boot:
+        out.append(
+            boot_setting(
+                "hub_boot",
+                "Power/Hub/Bootstrap",
+                _boot_state,
+                "the 12 V outputs",
+                lambda on: Command("POST", f"Power/Hub/Bootstrap/{on_off(on)}"),
+            )
+        )
+    if features.dew_boot:
+        out.append(
+            boot_setting(
+                "dew_boot",
+                "Dew/Hub/Bootstrap",
+                _boot_state,
+                "the dew heaters",
+                lambda on: Command("POST", f"Dew/Hub/Bootstrap/{on_off(on)}"),
+            )
+        )
+    if features.adjustable:
         out += [
             output(
                 "adjustable",
@@ -203,9 +240,20 @@ def _entities(readings: Readings, *, adjustable: bool, usb: bool) -> Sequence[De
                 "the adjustable output",
                 lambda on: Command("POST", f"Power/Variable/Bootstrap/{on_off(on)}"),
             ),
-            ADJUSTABLE_VOLTAGE,
         ]
-    if usb:
+    if features.voltage:
+        out.append(ADJUSTABLE_VOLTAGE)
+    if features.dslr:
+        out.append(
+            output(
+                "dslr",
+                DSLR,
+                lambda m: m["switch"],
+                "the camera output",
+                lambda on: Command("PUT", f"Power/DSLR/{on_off(on)}"),
+            )
+        )
+    if features.usb:
         out.append(
             output(
                 "usb",
@@ -219,18 +267,14 @@ def _entities(readings: Readings, *, adjustable: bool, usb: bool) -> Sequence[De
     return out
 
 
-PPBA = DeviceSpec(
-    drivers=("PPBAdvance",),
-    model="Pocket Powerbox Advance",
-    report=REPORT,
-    slow=(
-        AUTO,
-        AGGRESSIVENESS,
-        VARIABLE,
-        "Power/Hub/Bootstrap",
-        "Power/Variable/Bootstrap",
-        "Dew/Hub/Bootstrap",
-    ),
-    entities=lambda r: _entities(r, adjustable=True, usb=True),
+PPBA = _spec(
+    ("PPBAdvance",),
+    "Pocket Powerbox Advance",
+    Features(adjustable=True, voltage=True, usb=True, hub_boot=True, dew_boot=True),
     experimental=False,
 )
+PPB = _spec(("PPB",), "Pocket Powerbox", Features(dslr=True))
+# The Micro's voltage cannot be read back, so it is not offered: a wrong one can destroy equipment.
+PPB_MICRO = _spec(("PPBMicro",), "Pocket Powerbox Micro", Features(adjustable=True, hub_boot=True))
+# Its separately switchable ports are not numbered in Unity's documentation, so only the shared controls are offered.
+SADDLE = _spec(("SaddlePowerBox",), "Saddle Powerbox", Features(hub_boot=True))
