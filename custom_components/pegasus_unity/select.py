@@ -1,16 +1,14 @@
-"""Voltage of a power box's adjustable output."""
+"""Choices, such as the voltage of an adjustable output."""
 
 from __future__ import annotations
 
 from homeassistant.components.select import SelectEntity
-from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .api import VOLTAGES
-from .coordinator import UnityConfigEntry, UnityCoordinator
-from .entity import SettingsEntity, add_for_each_box
+from .coordinator import UnityConfigEntry
+from .devices.base import PegasusSelectDescription
+from .entity import PegasusEntity, add_for_each_device
 
 PARALLEL_UPDATES = 1
 
@@ -18,32 +16,21 @@ PARALLEL_UPDATES = 1
 async def async_setup_entry(
     hass: HomeAssistant, entry: UnityConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
-    """Add the voltage of every box."""
-    add_for_each_box(
-        entry, async_add_entities, lambda coordinator, serial: [AdjustableVoltage(coordinator, serial)]
-    )
+    """Add the selects of every device."""
+    add_for_each_device(entry, async_add_entities, PegasusSelectDescription, PegasusSelect)
 
 
-class AdjustableVoltage(SettingsEntity, SelectEntity):
-    """The voltage. The wrong one can destroy equipment, so it only changes while the output is off."""
+class PegasusSelect(PegasusEntity, SelectEntity):
+    """A choice that the device reports."""
 
-    _attr_entity_category = EntityCategory.CONFIG
-    _attr_options = [f"{voltage} V" for voltage in VOLTAGES]
-
-    def __init__(self, coordinator: UnityCoordinator, serial: str) -> None:
-        """Create the select."""
-        super().__init__(coordinator, serial, "adjustable_voltage")
+    entity_description: PegasusSelectDescription
 
     @property
     def current_option(self) -> str | None:
-        """The voltage."""
-        return f"{self.settings.voltage} V" if self.settings and self.settings.voltage in VOLTAGES else None
+        """The current choice."""
+        value = self.value
+        return value if isinstance(value, str) and value in self.options else None
 
     async def async_select_option(self, option: str) -> None:
-        """Set the voltage, if the output is off."""
-        self.check_guard("change the voltage")
-        await self.coordinator.async_refresh()  # decide on a reading from now, not from up to 10 s ago
-        if not self.available or self.report.adjustable_on:
-            raise ServiceValidationError("Switch the adjustable output off before changing its voltage")
-        command = self.coordinator.client.set_voltage(self.box, int(option.split()[0]))
-        await self.run(command, f"set the adjustable output to {option}")
+        """Choose, if that is allowed now."""
+        await self.control(option, f"set {self.entity_description.what} to {option}")

@@ -1,27 +1,30 @@
-"""Client for the REST API of Pegasus Astro's Unity server. Knows nothing about Home Assistant."""
+"""Client for the REST API of Pegasus Astro's Unity server. Knows nothing about Home Assistant or about devices.
+
+Unity documents the API itself: open http://<computer>:32000/docs/index.html, or Unity → Configuration → Api Docs.
+"""
 
 from __future__ import annotations
 
 import asyncio
 import json
 import re
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import timedelta
 from typing import Any
 
 import aiohttp
 
-DRIVER = "PPBAdvance"
 TIMEOUT = aiohttp.ClientTimeout(total=10)
 CONFIRM_TRIES = 10
 CONFIRM_PAUSE = 0.5
-VOLTAGES = (3, 5, 8, 9, 12)
-DEW_PORTS = (1, 2)
+
+type Message = Mapping[str, Any]
+"""The "message" part of a driver's answer."""
 
 
 class UnityError(Exception):
-    """The server or the box refused, or answered something unexpected."""
+    """The server or the device refused, or answered something unexpected."""
 
 
 class UnityConnectionError(UnityError):
@@ -29,61 +32,28 @@ class UnityConnectionError(UnityError):
 
 
 class UnityNotConfirmedError(UnityError):
-    """A command was accepted, but the box never reported the new state."""
+    """A command was accepted, but the device never reported the new state."""
 
 
 @dataclass(frozen=True, slots=True)
-class Box:
-    """A power box known to the Unity server."""
+class Device:
+    """A device known to the Unity server."""
 
     key: str  # the server's own key, needed for every call
-    serial: str  # printed on the box, stays the same when the server's database is reset
-    name: str
+    serial: str  # reported by the device, stays the same when the server's database is reset
+    driver: str  # the server's name for the kind of device, part of every path, e.g. "PPBAdvance"
+    model: str  # the server's long name, e.g. "Pocket PowerBox Advance"
+    name: str  # the name given in Unity, if any
     firmware: str | None
     revision: str | None
 
 
 @dataclass(frozen=True, slots=True)
-class DewPort:
-    """One dew heater output."""
+class Command:
+    """A request that changes something. Unity wants a particular method for each path."""
 
-    level: int
-    current: float
-    over_current: bool
-
-
-@dataclass(frozen=True, slots=True)
-class Report:
-    """The readings the server collects from the box every second."""
-
-    voltage: float
-    current: float
-    hub_current: float
-    power: float
-    temperature: float
-    humidity: float
-    dew_point: float
-    over_current: bool
-    average_current: float
-    charge: float
-    energy: float
-    uptime: timedelta | None
-    dew: dict[int, DewPort]
-    hub_on: bool
-    adjustable_on: bool
-    usb_on: bool
-
-
-@dataclass(frozen=True, slots=True)
-class Settings:
-    """Settings that are not part of the report."""
-
-    auto_dew: bool
-    aggressiveness: int
-    voltage: int
-    hub_boot: bool
-    adjustable_boot: bool
-    dew_boot: bool
+    method: str
+    path: str
 
 
 def parse_uptime(text: object) -> timedelta | None:
@@ -95,41 +65,12 @@ def parse_uptime(text: object) -> timedelta | None:
     return timedelta(days=days, hours=hours, minutes=minutes, seconds=seconds)
 
 
-def _is_on(switch: dict[str, Any]) -> bool:
+def is_on(switch: Message) -> bool:
+    """Read Unity's {"state": "ON"|"OFF"}."""
     state = str(switch["state"]).upper()
     if state not in ("ON", "OFF"):
         raise ValueError(f"unknown switch state {state!r}")
     return state == "ON"
-
-
-def parse_report(message: dict[str, Any]) -> Report:
-    """Turn the message of a /Report answer into a Report."""
-    return Report(
-        voltage=float(message["voltage"]),
-        current=float(message["current"]),
-        hub_current=float(message["quadCurrent"]),
-        power=float(message["power"]),
-        temperature=float(message["temperature"]),
-        humidity=float(message["humidity"]),
-        dew_point=float(message["dewPoint"]),
-        over_current=bool(message["isOverCurrent"]),
-        average_current=float(message["averageAmps"]),
-        # The server calls these "per hour", but they are totals: Ah, and Ah times the present voltage.
-        charge=float(message["ampsPerHour"]),
-        energy=float(message["wattPerHour"]),
-        uptime=parse_uptime(message.get("upTime")),
-        dew={
-            int(item["port"]["number"]): DewPort(
-                level=int(item["port"]["power"]),
-                current=float(item["current"]["value"]),
-                over_current=bool(item["current"]["isOverCurrent"]),
-            )
-            for item in message["dewHubStatus"]["hub"]
-        },
-        hub_on=_is_on(message["powerHubStatus"]),
-        adjustable_on=_is_on(message["powerVariablePortStatus"]),
-        usb_on=_is_on(message["ppbA_DualUSB2Status"]),
-    )
 
 
 class UnityClient:
@@ -160,25 +101,28 @@ class UnityClient:
             raise UnityError(f"{path}: {reason} (HTTP {status})")
         return answer.get("data")
 
-    async def _driver(self, method: str, box: Box, path: str) -> dict[str, Any]:
-        data = await self._call(method, f"/Driver/{DRIVER}/{path}", box.key)
+    async def _driver(self, method: str, device: Device, path: str) -> Message:
+        data = await self._call(method, f"/Driver/{device.driver}/{path}", device.key)
         message = data.get("message") if isinstance(data, dict) else None
         return message if isinstance(message, dict) else {}
 
-    async def get_boxes(self) -> list[Box]:
-        """List the connected Pocket Powerbox Advances."""
-        devices = await self._call("GET", "/Server/DeviceManager/Connected")
+    async def get_devices(self, drivers: Iterable[str]) -> list[Device]:
+        """List the connected devices whose driver is one of drivers."""
+        wanted = set(drivers)
+        listed = await self._call("GET", "/Server/DeviceManager/Connected")
         try:
-            found = [device for device in devices or [] if device["name"] == DRIVER]
+            found = [item for item in listed or [] if item["name"] in wanted]
             return [
-                Box(
-                    key=device["uniqueKey"],
-                    serial=device["deviceID"],
-                    name=await self._profile_name(device["uniqueKey"]) or f"Powerbox {device['deviceID']}",
-                    firmware=device.get("firmware"),
-                    revision=device.get("revision"),
+                Device(
+                    key=item["uniqueKey"],
+                    serial=item["deviceID"],
+                    driver=item["name"],
+                    model=item.get("fullName") or item["name"],
+                    name=await self._profile_name(item["uniqueKey"]) or "",
+                    firmware=item.get("firmware"),
+                    revision=item.get("revision"),
                 )
-                for device in found
+                for item in found
             ]
         except (KeyError, TypeError) as error:
             raise UnityError(f"could not understand the list of devices: {error!r}") from error
@@ -192,54 +136,23 @@ class UnityClient:
             return None
         return name.strip() or None if isinstance(name, str) else None
 
-    async def start_driver(self, box: Box) -> None:
-        """Start the server's driver for box, as the Unity window does. Does not switch any output."""
-        await self._driver("OPTIONS", box, "Start")
+    async def start_driver(self, device: Device) -> None:
+        """Start the server's driver for device, as the Unity window does. Does not change the device."""
+        await self._driver("OPTIONS", device, "Start")
 
-    async def get_report(self, box: Box) -> Report:
-        """Read the latest readings."""
-        message = await self._driver("GET", box, "Report")
-        try:
-            return parse_report(message)
-        except (KeyError, TypeError, ValueError) as error:
-            raise UnityError(f"could not understand the report of {box.serial}: {error!r}") from error
+    async def read(self, device: Device, path: str) -> Message:
+        """Read one path of the device's driver, e.g. "Report"."""
+        return await self._driver("GET", device, path)
 
-    async def get_settings(self, box: Box) -> Settings:
-        """Read the settings, one after the other."""
-        try:
-            return Settings(
-                auto_dew=await self._get_auto_dew(box),
-                aggressiveness=await self._get_aggressiveness(box),
-                voltage=await self._get_voltage(box),
-                hub_boot=await self._get_boot(box, "Power/Hub"),
-                adjustable_boot=await self._get_boot(box, "Power/Variable"),
-                dew_boot=await self._get_boot(box, "Dew/Hub"),
-            )
-        except (KeyError, TypeError, ValueError) as error:
-            raise UnityError(f"could not understand the settings of {box.serial}: {error!r}") from error
-
-    async def _get_auto_dew(self, box: Box) -> bool:
-        return _is_on((await self._driver("GET", box, "Dew/Auto"))["switch"])
-
-    async def _get_aggressiveness(self, box: Box) -> int:
-        return int((await self._driver("GET", box, "Dew/Auto/Aggressiveness"))["level"])
-
-    async def _get_voltage(self, box: Box) -> int:
-        # JSON inside JSON: {"root": {"PowerVariablePortState": "{\"Voltage\":12, ...}"}}
-        root = (await self._driver("GET", box, "Power/Variable"))["root"]
-        return int(json.loads(root["PowerVariablePortState"])["Voltage"])
-
-    async def _get_boot(self, box: Box, output: str) -> bool:
-        message = await self._driver("GET", box, f"{output}/Bootstrap")
-        # The dew outputs answer with "state", the others with "switch".
-        return _is_on(message["switch"] if "switch" in message else message["state"])
-
-    async def _command(
-        self, method: str, box: Box, path: str, done: Callable[[], Awaitable[bool]] | None = None
+    async def command(
+        self, device: Device, command: Command, done: Callable[[], Awaitable[bool]] | None = None
     ) -> None:
-        """Send one command, once, and wait until the box itself reports the result."""
-        async with self._locks.setdefault(box.serial, asyncio.Lock()):
-            await self._driver(method, box, path)
+        """Send command once, then wait until done() says that the device itself reports the result.
+
+        Without done, the command counts as soon as Unity accepts it. Commands to one device never overlap.
+        """
+        async with self._locks.setdefault(device.serial, asyncio.Lock()):
+            await self._driver(command.method, device, command.path)
             if done is None:
                 return
             for _ in range(CONFIRM_TRIES):
@@ -247,79 +160,6 @@ class UnityClient:
                 try:
                     if await done():
                         return
-                except (UnityError, KeyError, TypeError, ValueError):
+                except (UnityError, KeyError, TypeError, ValueError, IndexError):
                     continue
-            raise UnityNotConfirmedError(f"{box.name} did not confirm it")
-
-    async def _switch(self, box: Box, path: str, *, on: bool, field: str) -> None:
-        async def done() -> bool:
-            return getattr(await self.get_report(box), field) is on
-
-        await self._command("PUT", box, f"{path}/{'On' if on else 'Off'}", done)
-
-    async def set_hub(self, box: Box, *, on: bool) -> None:
-        """Switch the four 12 V outputs, which work together."""
-        await self._switch(box, "Power/Hub", on=on, field="hub_on")
-
-    async def set_adjustable(self, box: Box, *, on: bool) -> None:
-        """Switch the adjustable output."""
-        await self._switch(box, "Power/Variable", on=on, field="adjustable_on")
-
-    async def set_usb(self, box: Box, *, on: bool) -> None:
-        """Switch the two USB 2 ports."""
-        await self._switch(box, "DualUSB2", on=on, field="usb_on")
-
-    async def set_voltage(self, box: Box, voltage: int) -> None:
-        """Set the voltage of the adjustable output."""
-        if voltage not in VOLTAGES:
-            raise ValueError(f"{voltage} V is not possible")
-
-        async def done() -> bool:
-            return await self._get_voltage(box) == voltage
-
-        await self._command("POST", box, f"Power/Variable/{voltage}", done)
-
-    async def set_dew_level(self, box: Box, port: int, level: int) -> None:
-        """Set a dew heater to 0-100 %."""
-        if port not in DEW_PORTS or not 0 <= level <= 100:
-            raise ValueError(f"dew heater {port} cannot be set to {level} %")
-
-        async def done() -> bool:
-            # The box may work in coarser steps than whole percents.
-            return abs((await self.get_report(box)).dew[port].level - level) <= 1
-
-        await self._command("PUT", box, f"Dew/{port}/{level}", done)
-
-    async def set_auto_dew(self, box: Box, *, on: bool) -> None:
-        """Switch automatic dew control, which works for both heaters together."""
-
-        async def done() -> bool:
-            return await self._get_auto_dew(box) is on
-
-        await self._command("POST", box, f"Dew/Auto/{'On' if on else 'Off'}", done)
-
-    async def set_aggressiveness(self, box: Box, level: int) -> None:
-        """Set how strongly automatic dew control reacts."""
-        if not 1 <= level <= 10:
-            raise ValueError(f"aggressiveness {level} is not possible")
-
-        async def done() -> bool:
-            return await self._get_aggressiveness(box) == level
-
-        await self._command("POST", box, f"Dew/Auto/Aggressiveness/{level}", done)
-
-    async def set_boot(self, box: Box, output: str, *, on: bool) -> None:
-        """Choose whether an output comes on when the box gets power. Changes nothing right now."""
-
-        async def done() -> bool:
-            return await self._get_boot(box, output) is on
-
-        await self._command("POST", box, f"{output}/Bootstrap/{'On' if on else 'Off'}", done)
-
-    async def set_led(self, box: Box, *, on: bool) -> None:
-        """Switch the box's light. Its state cannot be read."""
-        await self._command("POST", box, f"Led/{'On' if on else 'Off'}")
-
-    async def reboot(self, box: Box) -> None:
-        """Restart the box."""
-        await self._command("PUT", box, "Reboot")
+            raise UnityNotConfirmedError(f"{device.name or device.serial} did not confirm it")

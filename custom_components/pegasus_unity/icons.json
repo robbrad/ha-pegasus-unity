@@ -21,14 +21,11 @@
       }
     },
     "number": {
-      "dew_1_level": {
-        "default": "mdi:heating-coil"
-      },
-      "dew_2_level": {
-        "default": "mdi:heating-coil"
-      },
       "aggressiveness": {
         "default": "mdi:tune"
+      },
+      "dew_level": {
+        "default": "mdi:heating-coil"
       }
     },
     "select": {

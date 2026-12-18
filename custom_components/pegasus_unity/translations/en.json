@@ -95,36 +95,27 @@
       "dew_point": {
         "name": "Dew point"
       },
-      "dew_1_current": {
-        "name": "Dew heater A current"
-      },
-      "dew_2_current": {
-        "name": "Dew heater B current"
-      },
       "powered_since": {
         "name": "Powered since"
+      },
+      "dew_current": {
+        "name": "Dew heater {port} current"
       }
     },
     "binary_sensor": {
       "overload": {
         "name": "Overload"
       },
-      "dew_1_overload": {
-        "name": "Dew heater A overload"
-      },
-      "dew_2_overload": {
-        "name": "Dew heater B overload"
+      "dew_overload": {
+        "name": "Dew heater {port} overload"
       }
     },
     "number": {
-      "dew_1_level": {
-        "name": "Dew heater A"
-      },
-      "dew_2_level": {
-        "name": "Dew heater B"
-      },
       "aggressiveness": {
         "name": "Automatic dew control strength"
+      },
+      "dew_level": {
+        "name": "Dew heater {port}"
       }
     },
     "select": {
