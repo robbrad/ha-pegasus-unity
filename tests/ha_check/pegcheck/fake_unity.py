@@ -23,6 +23,7 @@ class FakeBox:
         self.voltage, self.level, self.dew, self.volts = 12, 8, {1: 41, 2: 41}, 13.5
         self.uptime, self.energy, self.over = "13.20:23:55.0220000", 2782.94, False
         self.started, self.connected, self.deaf, self.settings_broken = True, True, False, False
+        self.hanging = None  # "all", or the one path that gets no answer
 
 
 # Built from Unity's own API document by tests/contract/extract.py, copied in by run.sh.
@@ -58,7 +59,7 @@ class FakeUnity:
     async def start(self, port=32000):
         app = web.Application()
         app.router.add_route("*", "/{path:.*}", self.handle)
-        self.runner = web.AppRunner(app)
+        self.runner = web.AppRunner(app, shutdown_timeout=0.1)  # do not wait for hanging answers
         await self.runner.setup()
         await web.TCPSite(self.runner, "127.0.0.1", port).start()
 
@@ -94,6 +95,8 @@ class FakeUnity:
         if box is None:
             return self.error("An exception was thrown while activating Peg.Server.Controllers.PPBAdvanceController.")
         path = path.removeprefix("Driver/PPBAdvance/")
+        if box.hanging in ("all", path):
+            await asyncio.sleep(60)
         if method != "GET":
             self.commands.append((box.name, method, path))
         else:

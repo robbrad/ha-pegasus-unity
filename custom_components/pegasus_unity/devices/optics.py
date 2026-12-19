@@ -12,7 +12,7 @@ from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import DEGREE
 
-from ..api import Command
+from ..api import Command, is_on
 from .base import Description, DeviceSpec, Readings
 from .parts import (
     Pick,
@@ -60,6 +60,12 @@ FLATMASTER = DeviceSpec(
 NEO = "Report"
 
 
+def _refuse_neo_dew(readings: Readings, _: object) -> str | None:
+    if is_on(readings[NEO]["autoDewHeater"]):
+        return "The dew heater cannot be set while automatic dew heating is on"
+    return None
+
+
 def _neo(_: Readings) -> Sequence[Description]:
     return [
         setting("panel", NEO, lambda m: m["panelState"], "the light", lambda on: Command("PUT", f"Panel/{on_off(on)}")),
@@ -82,6 +88,7 @@ def _neo(_: Readings) -> Sequence[Description]:
             lambda m: m["dewPower"],
             "the dew heater",
             lambda value: Command("PUT", f"DewPower/{round(as_number(value))}"),
+            refuse=_refuse_neo_dew,
             tolerance=1,
         ),
         powered_since(NEO, lambda m: m["upTime"]),
