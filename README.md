@@ -41,7 +41,7 @@ What is left out on purpose:
 - A command is sent once and only counts when the device itself reports the new state. Otherwise you get an error.
 - Under *Configure* you choose entities that protect the equipment, for example "imaging is active". While one is on, or cannot be read, outputs and USB ports cannot be switched off (or a power port set to 0), and voltage changes and restarts are blocked. Stop buttons always work.
 - A voltage only changes while its output is off.
-- A dew heater can only be set by hand while its automatic control is off.
+- A dew heater can only be set by hand while its automatic control is off. The exception is the Ultimate Powerbox v2: Unity reports its automatic control only as a profile number, without saying which one means off, so there the level can always be set.
 - The API has no login. Limit the port (32000) in the computer's firewall to Home Assistant.
 
 ## Set-up
@@ -69,7 +69,7 @@ flowchart LR
 Unity documents its API itself: `http://<imaging computer>:32000/docs/index.html` (*Configuration → Api Docs* in Unity).
 
 ## Tests
-All run in Docker, in the Home Assistant image, and never send a command to a real Unity server. GitHub runs the first three, plus ruff and hassfest, on every pull request, against Home Assistant 2026.12.2 and the current release.
+All run in Docker, in the Home Assistant image, and never send a command to a real Unity server. GitHub runs the first three, plus ruff and hassfest, on every pull request, against Home Assistant 2026.12.0 and the current release.
 - `tests/unit/run.sh`: the small pieces every spec relies on, in seconds.
 - `tests/contract/run.sh`: every spec against Unity's API document: every path it reads, every field it uses, and every command its controls can send, with the documented method. `tests/contract/unity_api.json` is built from the document with `tests/contract/extract.py`; `real_answers.json` holds answers where a real device differs from its documentation.
 - `tests/ha_check/run.sh`: a throw-away Home Assistant against a fake Unity server with every device: set-up, readings, every Pocket Powerbox Advance control, protection, confirmation, server restarts.

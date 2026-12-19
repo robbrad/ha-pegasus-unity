@@ -142,7 +142,9 @@ class PegasusEntity(CoordinatorEntity[UnityCoordinator]):
         except ValueError as error:
             raise ServiceValidationError(f"{self.name_for_messages}: cannot {action}: {error}") from error
         if description.refuse:
-            await self.coordinator.async_refresh()  # decide on readings from now, not from up to 10 s ago
+            # Decide on readings from now: those at hand are up to 10 s old, settings up to a minute.
+            self.coordinator.forget_settings(self._serial)
+            await self.coordinator.async_refresh()
             if not self.available:
                 raise ServiceValidationError(f"{self.name_for_messages}: cannot {action} while it cannot be read")
             if reason := description.refuse(self.readings, wanted):

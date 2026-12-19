@@ -10,7 +10,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .api import Device, Message, UnityClient, UnityConnectionError, UnityError
+from .api import Device, Message, UnityClient, UnityConnectionError, UnityError, UnityTimeoutError
 from .const import DOMAIN, DRIVER_START_INTERVAL, SCAN_INTERVAL, SETTINGS_INTERVAL
 from .devices import BY_DRIVER
 from .devices.base import DeviceSpec
@@ -43,6 +43,7 @@ class UnityCoordinator(DataUpdateCoordinator[dict[str, DeviceState]]):
         super().__init__(hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=SCAN_INTERVAL)
         self.client = client
         self._slow: dict[str, tuple[float, dict[str, Message]]] = {}
+        self._forgets: dict[str, int] = {}  # how often forget_settings was called, by serial number
         self._driver_started: dict[str, float] = {}
         self._silent: set[str] = set()
         self._told_experimental: set[str] = set()
@@ -60,6 +61,12 @@ class UnityCoordinator(DataUpdateCoordinator[dict[str, DeviceState]]):
         spec = BY_DRIVER[device.driver]
         try:
             report = await self.client.read(device, spec.report)
+        except UnityTimeoutError as error:
+            # Its driver is not started: that would hang as well, and keep the other devices waiting.
+            if device.serial not in self._silent:
+                self._silent.add(device.serial)
+                _LOGGER.warning("%s gives no readings: %s", _name(device), error)
+            return None
         except UnityConnectionError:
             raise
         except UnityError as error:
@@ -83,11 +90,14 @@ class UnityCoordinator(DataUpdateCoordinator[dict[str, DeviceState]]):
         return DeviceState(device, readings)
 
     async def _read_paths(self, device: Device, paths: tuple[str, ...]) -> dict[str, Message]:
-        """Read paths one after the other, leaving out those that fail."""
+        """Read paths one after the other, leaving out those that fail, and the rest once one gets no answer."""
         readings: dict[str, Message] = {}
         for path in paths:
             try:
                 readings[path] = await self.client.read(device, path)
+            except UnityTimeoutError as error:
+                _LOGGER.debug("Stopped reading %s at %s: %s", _name(device), path, error)
+                break
             except UnityConnectionError:
                 raise
             except UnityError as error:
@@ -97,8 +107,10 @@ class UnityCoordinator(DataUpdateCoordinator[dict[str, DeviceState]]):
     async def _read_slow(self, device: Device, spec: DeviceSpec) -> dict[str, Message]:
         read_at, readings = self._slow.get(device.serial, (-SETTINGS_INTERVAL, {}))
         if monotonic() - read_at >= SETTINGS_INTERVAL:
+            forgets = self._forgets.get(device.serial, 0)
             readings = await self._read_paths(device, spec.slow)
-            self._slow[device.serial] = (monotonic(), readings)
+            if forgets == self._forgets.get(device.serial, 0):  # else these may be from before a command
+                self._slow[device.serial] = (monotonic(), readings)
         return readings
 
     async def _start_driver(self, device: Device) -> None:
@@ -109,14 +121,15 @@ class UnityCoordinator(DataUpdateCoordinator[dict[str, DeviceState]]):
         self.forget_settings(device.serial)
         try:
             await self.client.start_driver(device)
-        except UnityConnectionError:
-            raise
         except UnityError as error:
+            if isinstance(error, UnityConnectionError) and not isinstance(error, UnityTimeoutError):
+                raise
             _LOGGER.debug("Could not start the driver of %s: %s", _name(device), error)
 
     def forget_settings(self, serial: str) -> None:
         """Read the slow paths again at the next update."""
         self._slow.pop(serial, None)
+        self._forgets[serial] = self._forgets.get(serial, 0) + 1
 
 
 def _name(device: Device) -> str:

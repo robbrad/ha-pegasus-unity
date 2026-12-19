@@ -31,6 +31,10 @@ class UnityConnectionError(UnityError):
     """The Unity server could not be reached."""
 
 
+class UnityTimeoutError(UnityConnectionError):
+    """No answer in time. The server may be fine, and only the device that it asks hang."""
+
+
 class UnityNotConfirmedError(UnityError):
     """A command was accepted, but the device never reported the new state."""
 
@@ -88,7 +92,9 @@ class UnityClient:
             async with self._session.request(method, self.url + path, params=params, timeout=TIMEOUT) as response:
                 text = await response.text()
                 status = response.status
-        except (aiohttp.ClientError, TimeoutError, UnicodeDecodeError) as error:
+        except TimeoutError as error:
+            raise UnityTimeoutError(f"no answer from {self.url}{path} in time") from error
+        except (aiohttp.ClientError, UnicodeDecodeError) as error:
             raise UnityConnectionError(f"no answer from {self.url}: {type(error).__name__} {error}".strip()) from error
         try:
             answer = json.loads(text) if text else {}

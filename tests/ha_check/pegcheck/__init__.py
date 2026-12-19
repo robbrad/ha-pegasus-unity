@@ -129,6 +129,14 @@ async def run(hass):
     check("aggressiveness", e is None and a.level == 3 and val(a, "aggressiveness") == "3", e)
     await act("switch", "turn_on", a, "auto_dew")
 
+    a.auto = False
+    c.forget_settings(a.serial)
+    await refresh()
+    a.auto = True  # somebody switches it on in Unity; Home Assistant has not noticed yet
+    fake.commands.clear()
+    e = await act("number", "set_value", a, "dew_1_level", value=70)
+    check("level refused on a stale setting", "automatic dew control is on" in str(e) and not fake.commands, (e, fake.commands))
+
     # voltage
     fake.commands.clear()
     e = await act("select", "select_option", a, "adjustable_voltage", option="5 V")
@@ -187,6 +195,15 @@ async def run(hass):
     await refresh()
     check("reboot shows as a new start", e is None and val(a, "powered_since") != before and dt_util.utcnow() - dt_util.parse_datetime(val(a, "powered_since")) < timedelta(minutes=1), (e, val(a, "powered_since")))
 
+    # Home Assistant reloads the entry 30 s after entities were enabled; let that pass before timing anything
+    for _ in range(90):
+        if entry.runtime_data is not c and entry.state is ConfigEntryState.LOADED:
+            break
+        await asyncio.sleep(0.5)
+    check("reloaded after enabling", entry.runtime_data is not c, entry.state)
+    c = entry.runtime_data
+    await hass.async_block_till_done()
+
     # trouble
     a.deaf = True
     fake.commands.clear()
@@ -217,6 +234,20 @@ async def run(hass):
     b.connected = True
     await refresh()
     check("plugged in again, once", val(b, "voltage") == "13.5" and len([e for e in reg.entities.values() if e.unique_id.startswith("BBBB2222_voltage")]) == 1)
+    b.hanging = "all"
+    fake.commands.clear()
+    a.volts = 11.3
+    await refresh()
+    check("one box hangs: the other stays", (val(a, "voltage"), val(b, "voltage")) == ("11.3", "unavailable") and not fake.commands, (val(a, "voltage"), val(b, "voltage"), fake.commands))
+    b.hanging = "Dew/Auto"
+    c.forget_settings(b.serial)
+    await refresh()
+    check("one setting hangs: readings stay", (val(a, "voltage"), val(b, "voltage"), val(b, "auto_dew")) == ("11.3", "13.5", "unavailable"), (val(a, "voltage"), val(b, "voltage"), val(b, "auto_dew")))
+    b.hanging = None
+    c.forget_settings(b.serial)
+    a.volts = 11.2
+    await refresh()
+    check("hanging box back", (val(b, "voltage"), val(b, "auto_dew")) == ("13.5", "on"), (val(b, "voltage"), val(b, "auto_dew")))
     # the server restarts: boxes known, drivers not started
     await fake.stop()
     await refresh()
@@ -321,6 +352,15 @@ async def run(hass):
     await refresh()
     e = await act("number", "set_value", dew, "dew_1_level", value=50)
     check("DewMaster2: level refused in automatic mode", "Manual mode" in str(e) and val(dew, "dew_1_mode") == "AutoDew", (e, val(dew, "dew_1_mode")))
+
+    neo = next(o for o in fake.others if o.driver == "FlatMasterNeo")
+    neo.on_command = lambda o, method, path: o.answers["Report"].update(dewPower=int(path.split("/")[1]))
+    fake.commands.clear()
+    e = await act("number", "set_value", neo, "dew_power", value=30)
+    check("FlatMaster Neo: heater refused in automatic", "automatic dew heating is on" in str(e) and not fake.commands, (e, fake.commands))
+    neo.answers["Report"]["autoDewHeater"] = {"state": "OFF"}
+    e = await act("number", "set_value", neo, "dew_power", value=30)
+    check("FlatMaster Neo: heater set by hand", e is None and val(neo, "dew_power") == "30", (e, val(neo, "dew_power")))
 
     cube = next(o for o in fake.others if o.driver == "FocusCube3")
     fake.commands.clear()

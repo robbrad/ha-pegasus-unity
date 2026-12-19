@@ -33,7 +33,7 @@ jobs:
       fail-fast: false
       matrix:
         # The oldest version hacs.json allows, and the current release.
-        home-assistant: ["2026.12.2", "stable"]
+        home-assistant: ["2026.12.0", "stable"]
     env:
       IMAGE: ghcr.io/home-assistant/home-assistant:${{ matrix.home-assistant }}
     steps:
